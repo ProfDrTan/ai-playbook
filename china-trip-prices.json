@@ -1125,6 +1125,91 @@
     "sz_s15": "Cozy Queen; FC before 18:00 Dec 17; 'Our last 5!' on cheapest",
     "sz_s16": "Cozy E-Sports Single Room (2 adults); FC before 18:00 Dec 17"
    }
+  },
+  {
+   "date": "2026-11-29",
+   "hz_intercity": 151,
+   "hz_intercity_myr": 482,
+   "gz_h1_zhipin": 261,
+   "gz_h1_zhipin_myr": 833,
+   "gz_h2_marhaus": 265,
+   "gz_h2_marhaus_myr": 847,
+   "gz_h3_echarmplus": 351,
+   "gz_h3_echarmplus_myr": 1121,
+   "gz_h4_citycomfort": 271,
+   "gz_h4_citycomfort_myr": 865,
+   "gz_h5_libai": 317,
+   "gz_h5_libai_myr": 1012,
+   "gz_p1_paco": 1357,
+   "gz_p1_paco_myr": 4334,
+   "gz_h6_yifang": 207,
+   "gz_h6_yifang_myr": 660,
+   "gz_h7_yifang_dade": 140,
+   "gz_h7_yifang_dade_myr": 447,
+   "gz_h8_linghui_mercure": 415,
+   "gz_h8_linghui_mercure_myr": 1329,
+   "gz_m7_mihua": 351,
+   "gz_m7_mihua_myr": 1122,
+   "sz_s1": 229,
+   "sz_s1_myr": 731,
+   "sz_s2": 251,
+   "sz_s2_myr": 803,
+   "sz_s3": 294,
+   "sz_s3_myr": 940,
+   "sz_s4": 284,
+   "sz_s4_myr": 908,
+   "sz_s5": 270,
+   "sz_s5_myr": 864,
+   "sz_s6": 302,
+   "sz_s6_myr": 964,
+   "sz_s7": 283,
+   "sz_s7_myr": 903,
+   "sz_s8": 270,
+   "sz_s8_myr": 863,
+   "sz_s9": 356,
+   "sz_s9_myr": 1137,
+   "sz_s10": 224,
+   "sz_s10_myr": 715,
+   "sz_s12": 163,
+   "sz_s12_myr": 520,
+   "sz_s14": 376,
+   "sz_s14_myr": 1201,
+   "sz_s15": 247,
+   "sz_s15_myr": 789,
+   "sz_s16": 278,
+   "sz_s16_myr": 888,
+   "notes": {
+    "fx_wise_sgd_myr": 3.193,
+    "source": "Trip.com detail pages (SGD and MYR), cheapest free-cancellation rate for 2 adults",
+    "gz_m5_vienna": "Not checked (cancelled 22 Nov)",
+    "sz_s11": "Not checked (Agoda)",
+    "sz_s13": "Agoda 29 Nov: still '1 room type has already sold out'",
+    "hz_intercity": "Superior Queen; FC before 18:00 Dec 9; 'Our last 1!' on Family Room",
+    "gz_h1_zhipin": "Tatami Double; FC before 18:00 Dec 12",
+    "gz_h2_marhaus": "Cozy Queen; FC before 18:00 Dec 12; 'Our last 2!' on Standard 2-bed",
+    "gz_h3_echarmplus": "Special Queen; FC before 20:00 Dec 12; 'Our last 3!' on Selected Apartment",
+    "gz_h4_citycomfort": "Smart Superior Double; FC before 18:00 Dec 12; 'Our last 2!' on cheapest",
+    "gz_h5_libai": "Cozy Double; FC before 23:59 Dec 12; 'Our last 3/1' on 2-bed rooms",
+    "gz_p1_paco": "Business King; FC before 23:59 Dec 11",
+    "gz_h6_yifang": "Leisure Exceptional Double; FC before 18:00 Dec 12; 'Our last 2!' on cheapest",
+    "gz_h7_yifang_dade": "Elegant Queen; FC before 18:00 Dec 12; 'Our last 1!' on Boutique Single",
+    "gz_h8_linghui_mercure": "Executive Suite (only type); FC before 18:00 Dec 12; 'Our last 3!'",
+    "gz_m7_mihua": "Exquisite Queen (booked type) relisted, cheapest FC; FC before 18:00 Dec 12; 'Our last 2!'",
+    "sz_s1": "Superior Double Movie Viewing (booked type); FC before 20:00 Dec 17",
+    "sz_s2": "Image Maximum Big Bed; FC before 20:00 Dec 17; 'Our last 5/3' on suites",
+    "sz_s3": "Cozy AV Double; FC before 18:00 Dec 17; 'Our last 1!' on cheapest",
+    "sz_s4": "Dreamscape Scenic Double; FC before 18:00 Dec 17; 'Our last 4!' on cheapest",
+    "sz_s5": "Quiet Garden Balcony; FC before 22:00 Dec 17; 'Our last 2!' on Deluxe",
+    "sz_s6": "Queen; FC before 18:00 Dec 17",
+    "sz_s7": "Boutique Queen; FC before 22:00 Dec 17",
+    "sz_s8": "Quiet Projection King; FC before 18:00 Dec 17",
+    "sz_s9": "Standard Queen; FC before 15:00 Dec 16; 'Our last 3/1' on pricier",
+    "sz_s10": "Chen An Simple Double (now FC); FC before 18:00 Dec 17; 'Our last 1!' on cheapest",
+    "sz_s12": "Cozy Queen; FC before 23:59 Dec 16 (was 20:00 Dec 17); 'Our last 1/2' on pricier",
+    "sz_s14": "Business Twin No Window; FC before 23:00 Dec 16",
+    "sz_s15": "Cozy Queen; FC before 18:00 Dec 17; 'Our last 4!' on cheapest",
+    "sz_s16": "Cozy E-Sports Single Room (2 adults); FC before 18:00 Dec 17"
+   }
   }
  ],
  "reviews_note": "Trip.com guest-review snapshots (sg/my/us/se trip.com review pages; Libai from ctrip.com, 5-point scale). score, count, negative = Trip.com 'Negative reviews' filter count; issues = complaints seen in recent reviews.",
@@ -3931,6 +4016,308 @@
      "service": 9.7
     },
     "issues": "GS 7. 106 consecutive positive."
+   }
+  },
+  "2026-11-29": {
+   "hz_intercity": {
+    "score": 9.8,
+    "count": 640,
+    "negative": null,
+    "sub": {
+     "clean": 9.9,
+     "amenities": 9.8,
+     "location": 9.8,
+     "service": 9.8
+    },
+    "issues": "GS 3: soundproofing. 54 consecutive positive."
+   },
+   "gz_h1_zhipin": {
+    "score": 9.2,
+    "count": 2827,
+    "negative": null,
+    "sub": {
+     "clean": 9.3,
+     "amenities": 9.1,
+     "location": 9.2,
+     "service": 9.3
+    },
+    "issues": "GS 76 (was 74): renovation noise, dusty rooms."
+   },
+   "gz_h2_marhaus": {
+    "score": 9.2,
+    "count": 6643,
+    "negative": null,
+    "sub": {
+     "clean": 9.3,
+     "amenities": 9.0,
+     "location": 9.2,
+     "service": 9.3
+    },
+    "issues": "GS 91. Nothing new."
+   },
+   "gz_h3_echarmplus": {
+    "score": 9.5,
+    "count": 5079,
+    "negative": null,
+    "sub": {
+     "clean": 9.5,
+     "amenities": 9.5,
+     "location": 9.5,
+     "service": 9.6
+    },
+    "issues": "GS 63. 107 consecutive positive."
+   },
+   "gz_h4_citycomfort": {
+    "score": 9.5,
+    "count": 438,
+    "negative": null,
+    "sub": {
+     "clean": 9.6,
+     "amenities": 9.5,
+     "location": 9.4,
+     "service": 9.6
+    },
+    "issues": "GS 5. Nothing new."
+   },
+   "gz_h5_libai": {
+    "score": 9.6,
+    "count": 203,
+    "negative": null,
+    "sub": {
+     "clean": 9.7,
+     "amenities": 9.5,
+     "location": 9.5,
+     "service": 9.6
+    },
+    "issues": "No negative past 3 months."
+   },
+   "gz_p1_paco": {
+    "score": 9.1,
+    "count": 2231,
+    "negative": null,
+    "sub": {
+     "clean": 9.0,
+     "amenities": 8.8,
+     "location": 9.1,
+     "service": 9.2
+    },
+    "issues": "GS 58. Nothing new."
+   },
+   "gz_h6_yifang": {
+    "score": 9.5,
+    "count": 2799,
+    "negative": null,
+    "sub": {
+     "clean": 9.6,
+     "amenities": 9.5,
+     "location": 9.5,
+     "service": 9.6
+    },
+    "issues": "SCORE 9.6->9.5. GS 34: soundproofing, broken facilities."
+   },
+   "gz_h7_yifang_dade": {
+    "score": 9.1,
+    "count": 1209,
+    "negative": null,
+    "sub": {
+     "clean": 9.0,
+     "amenities": 9.0,
+     "location": 9.0,
+     "service": 9.2
+    },
+    "issues": "GS 38. Nothing new."
+   },
+   "gz_h8_linghui_mercure": {
+    "score": 9.3,
+    "count": 2876,
+    "negative": null,
+    "sub": {
+     "clean": 9.4,
+     "amenities": 9.2,
+     "location": 9.3,
+     "service": 9.4
+    },
+    "issues": "GS 44. Nothing new."
+   },
+   "gz_m7_mihua": {
+    "score": 9.2,
+    "count": 966,
+    "negative": null,
+    "sub": {
+     "clean": 9.3,
+     "amenities": 9.2,
+     "location": 9.2,
+     "service": 9.3
+    },
+    "issues": "GS 17. 31 consecutive positive. Amenities 9.1->9.2."
+   },
+   "sz_s1": {
+    "score": 9.4,
+    "count": 7507,
+    "negative": null,
+    "sub": {
+     "clean": 9.4,
+     "amenities": 9.3,
+     "location": 9.4,
+     "service": 9.5
+    },
+    "issues": "GS 77. 89 consecutive positive."
+   },
+   "sz_s2": {
+    "score": 9.2,
+    "count": 6281,
+    "negative": null,
+    "sub": {
+     "clean": 9.2,
+     "amenities": 9.0,
+     "location": 9.4,
+     "service": 9.2
+    },
+    "issues": "GS 80: hygiene. Amenities 9.1->9.0, service 9.3->9.2."
+   },
+   "sz_s3": {
+    "score": 9.3,
+    "count": 2690,
+    "negative": null,
+    "sub": {
+     "clean": 9.4,
+     "amenities": 9.1,
+     "location": 9.3,
+     "service": 9.4
+    },
+    "issues": "GS 46. Nothing new."
+   },
+   "sz_s4": {
+    "score": 9.5,
+    "count": 1828,
+    "negative": null,
+    "sub": {
+     "clean": 9.6,
+     "amenities": 9.4,
+     "location": 9.4,
+     "service": 9.5
+    },
+    "issues": "GS 31. Nothing new."
+   },
+   "sz_s5": {
+    "score": 9.5,
+    "count": 3852,
+    "negative": null,
+    "sub": {
+     "clean": 9.5,
+     "amenities": 9.4,
+     "location": 9.5,
+     "service": 9.5
+    },
+    "issues": "GS 66. Nothing new."
+   },
+   "sz_s6": {
+    "score": 9.6,
+    "count": 26673,
+    "negative": null,
+    "sub": {
+     "clean": 9.6,
+     "amenities": 9.5,
+     "location": 9.6,
+     "service": 9.6
+    },
+    "issues": "GS 226. Nothing new."
+   },
+   "sz_s7": {
+    "score": 9.4,
+    "count": 1372,
+    "negative": null,
+    "sub": {
+     "clean": 9.4,
+     "amenities": 9.3,
+     "location": 9.4,
+     "service": 9.6
+    },
+    "issues": "GS 28 (was 27): soundproofing, hygiene."
+   },
+   "sz_s8": {
+    "score": 9.1,
+    "count": 1245,
+    "negative": null,
+    "sub": {
+     "clean": 9.2,
+     "amenities": 9.1,
+     "location": 9.0,
+     "service": 9.2
+    },
+    "issues": "GS 58 (was 57). Amenities 9.0->9.1."
+   },
+   "sz_s9": {
+    "score": 9.1,
+    "count": 737,
+    "negative": null,
+    "sub": {
+     "clean": 9.2,
+     "amenities": 8.6,
+     "location": 9.2,
+     "service": 9.3
+    },
+    "issues": "GS 25. Nothing new."
+   },
+   "sz_s10": {
+    "score": 9.0,
+    "count": 947,
+    "negative": null,
+    "sub": {
+     "clean": 9.3,
+     "amenities": 8.8,
+     "location": 8.9,
+     "service": 9.2
+    },
+    "issues": "GS 34 (was 33): odours, no natural light."
+   },
+   "sz_s12": {
+    "score": 8.9,
+    "count": 297,
+    "negative": null,
+    "sub": {
+     "clean": 8.8,
+     "amenities": 8.9,
+     "location": 8.7,
+     "service": 9.1
+    },
+    "issues": "GS 20 (musty smell, AC). Nothing new."
+   },
+   "sz_s14": {
+    "score": 8.9,
+    "count": 1259,
+    "negative": null,
+    "sub": {
+     "clean": 8.9,
+     "amenities": 8.6,
+     "location": 8.9,
+     "service": 9.1
+    },
+    "issues": "GS 37. Nothing new."
+   },
+   "sz_s15": {
+    "score": 8.5,
+    "count": 1982,
+    "negative": null,
+    "sub": {
+     "clean": 8.5,
+     "amenities": 8.3,
+     "location": 8.5,
+     "service": 8.6
+    },
+    "issues": "GS 207: smoke, mould. Nothing new."
+   },
+   "sz_s16": {
+    "score": 9.7,
+    "count": 840,
+    "negative": null,
+    "sub": {
+     "clean": 9.7,
+     "amenities": 9.7,
+     "location": 9.7,
+     "service": 9.7
+    },
+    "issues": "GS 7. 107 consecutive positive."
    }
   }
  }
