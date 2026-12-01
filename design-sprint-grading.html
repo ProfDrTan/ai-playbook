@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Design Sprint Grading — How It's Done | The AI Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0B2E4A; --blue-mid:#123C5E; --blue-panel:#163F63;
+    --line-cyan:#8FC7DE; --line-dim:#3E6683; --paper:#EAF3F8;
+    --amber:#E8A63C; --coral:#D9694F; --green:#6FBF8B; --text-body:#CFE4F0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--blue-deep);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(143,199,222,0.06) 0px, rgba(143,199,222,0.06) 1px, transparent 1px, transparent 32px),
+      repeating-linear-gradient(90deg, rgba(143,199,222,0.06) 0px, rgba(143,199,222,0.06) 1px, transparent 1px, transparent 32px);
+    color:var(--text-body); font-family:'IBM Plex Sans', sans-serif; line-height:1.65;
+  }
+  a{color:var(--line-cyan);}
+  main{max-width:880px; margin:0 auto; padding:50px 24px 80px;}
+  .back-link{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--line-cyan); text-decoration:none; display:inline-block; margin-bottom:28px;}
+  .back-link:hover{color:var(--paper);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:3px; color:var(--amber); text-transform:uppercase; margin-bottom:14px;}
+  h1{font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:clamp(28px,4.5vw,42px); color:var(--paper); line-height:1.2; margin-bottom:18px;}
+  p.sub{font-size:16px; color:var(--text-body); max-width:640px; margin-bottom:36px;}
+  h2{font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); margin:44px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line-dim);}
+  .rule{
+    background:var(--blue-panel); border-left:3px solid var(--amber); border-radius:0 8px 8px 0;
+    padding:16px 20px; margin-bottom:14px; font-size:15px;
+  }
+  .rule b{color:var(--paper);}
+  table{width:100%; border-collapse:collapse; margin-bottom:16px; font-size:14.5px;}
+  th{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); text-align:left; padding:10px 14px; border-bottom:2px solid var(--line-dim);}
+  td{padding:10px 14px; border-bottom:1px solid rgba(143,199,222,0.12); color:var(--text-body);}
+  tr.final td{color:var(--paper); font-weight:700; background:rgba(232,166,60,0.08);}
+  tr.gap td{color:var(--line-cyan); font-style:italic; background:rgba(143,199,222,0.04);}
+  tr.demo td{color:#c4b5fd; font-weight:800; background:rgba(124,58,237,0.12);}
+  code{background:rgba(0,0,0,0.25); padding:2px 6px; border-radius:3px; color:var(--paper); font-family:'IBM Plex Mono', monospace; font-size:0.92em;}
+  .note{background:rgba(143,199,222,0.06); border-left:3px solid var(--line-cyan); border-radius:0 8px 8px 0; padding:14px 18px; margin:20px 0; font-size:14.5px; color:var(--text-body);}
+  .status{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px;
+    color:var(--coral); border:1px solid var(--coral); border-radius:99px; padding:4px 12px; margin-bottom:20px;
+  }
+  footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line-dim); font-size:12.5px; color:var(--line-dim); text-align:center;}
+</style>
+<style>
+  .wrap{overflow-x:auto;}
+  table.snap td, table.snap th{padding:7px 9px; font-size:13px; white-space:nowrap;}
+  tr.mine td{color:var(--paper); background:rgba(232,166,60,0.08);}
+  ol.steps{margin:0 0 16px 22px;} ol.steps li{margin-bottom:10px;}
+  ul{margin:0 0 16px 22px;} ul li{margin-bottom:6px;}
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="index.html">&larr; Back to AI Playbook</a>
+  <div class="eyebrow">Teaching · Design Sprint · Private notes</div>
+  <h1>Design Sprint Grading — How It's Done</h1>
+  <p class="sub">My groups are 1–11. Presentation marks set the ranking; the other criteria are filled in to keep that ranking and to sit in line with the other markers. Written after TR3 2026 (1–2 Dec 2026) so next trimester runs without re-working it out.</p>
+
+  <h2>The short version</h2>
+  <div class="rule"><b>Rank by Presentation.</b> Everything else follows the Presentation order.</div>
+  <div class="rule"><b>Fill Empathy, Define, Ideate, Prototype and Test</b> around 70, moved up or down with the Presentation mark (about 0.4 points per Presentation point), then nudged ±2–10 per criterion for what the board actually shows.</div>
+  <div class="rule"><b>Teamwork = 100 for every group.</b> Students who were absent get 0 individually in Blackboard; everyone else in the group keeps the group mark.</div>
+  <div class="rule"><b>Check the totals keep the Presentation order</b> before anything goes into Blackboard. Never post grades.</div>
+
+  <h2>Where the marks live</h2>
+  <p>Shared Google Sheet: <a href="https://docs.google.com/spreadsheets/d/1mbps7_yCAZ0H26VPVeV64wUWsgxu4fZngNvNZZO1zCo/edit" target="_blank" rel="noopener">TR3_2026_designsprint_presentation_marks</a> (owned by Michael; a new one is made each trimester). Two tabs:</p>
+  <ul>
+    <li><b>Challenges-groups</b> — live presentation scoring. Two markers per room each give Presentation 1–10 and Design 1–10. The two subtotals are averaged, × 5 = the JCU rubric pitch mark, then moderated (my room TR3 2026: +3.9, e.g. 30 → 33.9). The moderated mark is the Presentation mark.</li>
+    <li><b>Designsprint_marking</b> — one row per group: Empathy, Define, Ideate, Prototype, Test, Presentation, Teamwork (all 0–100). <b>Total = plain average of the seven columns</b>; it calculates itself. A "who" column shows which marker owns which groups.</li>
+  </ul>
+  <p>The Blackboard rubric weights differ (six criteria at 14%, Presentation 16%; levels hd 85–100, d 75–84, c 65–74, p 55–64, poor 0–54). The sheet is what counts; Blackboard is where the marks are keyed in.</p>
+
+  <h2>Snapshot — TR3 2026 marks, all markers (2 Dec 2026)</h2>
+  <p>My rows are highlighted. Use this to pitch next trimester's marks against how the others marked.</p>
+  <div class="wrap"><table class="snap">
+  <tr><th>Grp</th><th>Empathy</th><th>Define</th><th>Ideate</th><th>Proto</th><th>Test</th><th>Present.</th><th>Team</th><th>Total</th><th>Marker / note</th></tr>
+  <tr class="mine"><td>1</td><td>52</td><td>62</td><td>58</td><td>60</td><td>54</td><td>33.9</td><td>100</td><td>59.99</td><td>TK (you)</td></tr>
+<tr class="mine"><td>2</td><td>63</td><td>71</td><td>69</td><td>69</td><td>63</td><td>56.4</td><td>100</td><td>70.20</td><td>TK</td></tr>
+<tr class="mine"><td>3</td><td>66</td><td>74</td><td>76</td><td>74</td><td>70</td><td>68.9</td><td>100</td><td>75.56</td><td>TK</td></tr>
+<tr class="mine"><td>4</td><td>77</td><td>73</td><td>69</td><td>67</td><td>59</td><td>60.15</td><td>100</td><td>72.16</td><td>TK</td></tr>
+<tr class="mine"><td>5</td><td>67</td><td>79</td><td>73</td><td>67</td><td>59</td><td>61.4</td><td>100</td><td>72.34</td><td>TK</td></tr>
+<tr class="mine"><td>6</td><td>67</td><td>73</td><td>75</td><td>73</td><td>67</td><td>66.4</td><td>100</td><td>74.49</td><td>TK</td></tr>
+<tr class="mine"><td>7</td><td>81</td><td>85</td><td>85</td><td>83</td><td>81</td><td>95.15</td><td>100</td><td>87.16</td><td>TK</td></tr>
+<tr class="mine"><td>8</td><td>59</td><td>65</td><td>63</td><td>63</td><td>55</td><td>41.4</td><td>100</td><td>63.77</td><td>TK</td></tr>
+<tr class="mine"><td>9</td><td>63</td><td>67</td><td>67</td><td>67</td><td>61</td><td>51.4</td><td>100</td><td>68.06</td><td>TK</td></tr>
+<tr class="mine"><td>10</td><td>87</td><td>83</td><td>83</td><td>79</td><td>73</td><td>90.15</td><td>100</td><td>85.02</td><td>TK</td></tr>
+<tr class="mine"><td>11</td><td>79</td><td>83</td><td>83</td><td>83</td><td>77</td><td>91.4</td><td>100</td><td>85.20</td><td>TK</td></tr>
+<tr><td>12</td><td></td><td></td><td></td><td></td><td></td><td>51.52</td><td></td><td>—</td><td>Petteri (not yet marked)</td></tr>
+<tr><td>13</td><td></td><td></td><td></td><td></td><td></td><td>80.27</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>14</td><td></td><td></td><td></td><td></td><td></td><td>54.02</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>15</td><td></td><td></td><td></td><td></td><td></td><td>57.77</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>16</td><td></td><td></td><td></td><td></td><td></td><td>62.77</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>17</td><td></td><td></td><td></td><td></td><td></td><td>67.77</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>18</td><td></td><td></td><td></td><td></td><td></td><td>62.77</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>19</td><td></td><td></td><td></td><td></td><td></td><td>81.52</td><td></td><td>—</td><td>Petteri</td></tr>
+<tr><td>20</td><td>80</td><td>65</td><td>64</td><td>77</td><td>64</td><td>75.27</td><td>100</td><td>75.04</td><td>Michael</td></tr>
+<tr><td>21</td><td>75</td><td>62</td><td>62</td><td>70</td><td>55</td><td>55.27</td><td>100</td><td>68.47</td><td>Michael — 3 students not present both days</td></tr>
+<tr><td>22</td><td>65</td><td>65</td><td>64</td><td>74</td><td>80</td><td>67.77</td><td>100</td><td>73.68</td><td>Michael</td></tr>
+<tr><td>23</td><td>74</td><td>65</td><td>65</td><td>65</td><td>60</td><td>65.83</td><td>100</td><td>70.69</td><td>Michael</td></tr>
+<tr><td>24</td><td>74</td><td>78</td><td>76</td><td>62</td><td>70</td><td>64.58</td><td>100</td><td>74.94</td><td>Michael — 1 absent, 1 Day 1 only</td></tr>
+<tr><td>25</td><td>74</td><td>63</td><td>60</td><td>60</td><td>52</td><td>54.58</td><td>100</td><td>66.23</td><td>Michael</td></tr>
+<tr><td>26</td><td>74</td><td>75</td><td>75</td><td>76</td><td>80</td><td>53.33</td><td>100</td><td>76.19</td><td>Michael</td></tr>
+<tr><td>27</td><td>78</td><td>57</td><td>74</td><td>75</td><td>62</td><td>58.33</td><td>100</td><td>72.05</td><td>Michael</td></tr>
+<tr><td>28</td><td></td><td></td><td></td><td></td><td></td><td>73.33</td><td></td><td>—</td><td>Andrew — PDF display issue</td></tr>
+<tr><td>29</td><td>80</td><td>75</td><td>80</td><td>80</td><td>70</td><td>72.08</td><td>100</td><td>79.58</td><td>Andrew</td></tr>
+<tr><td>30</td><td>75</td><td>70</td><td>75</td><td>60</td><td>65</td><td>68.33</td><td>100</td><td>73.33</td><td>Andrew</td></tr>
+<tr><td>31</td><td>80</td><td>80</td><td>80</td><td>65</td><td>60</td><td>63.33</td><td>100</td><td>75.48</td><td>Andrew</td></tr>
+<tr><td>32</td><td></td><td></td><td></td><td></td><td></td><td>68.33</td><td></td><td>—</td><td>Andrew — PDF display issue</td></tr>
+<tr><td>33</td><td></td><td></td><td></td><td></td><td></td><td>74.58</td><td></td><td>—</td><td>Andrew — PDF display issue</td></tr>
+</table></div>
+  <div class="note"><b>What the other markers did:</b> their five criteria sat between 52 and 80, averaging about 70, and moved only loosely with Presentation (roughly 0.2 points per Presentation point). Mine span wider (52–87) because my Presentation marks spanned wider (33.9–95.15). My lowest group still totals ~60, level with their lowest (66–68); nobody fails on this sheet.</div>
+
+  <h2>Absent students (TR3 2026)</h2>
+  <p>From each group's own team table on its board. Names and the enlarged table images are kept on my laptop, not here: <code>Downloads\Design Sprint Groups 1-11\Attendance evidence</code>.</p>
+  <table>
+    <tr><th>Group</th><th>What the board shows</th></tr>
+    <tr><td>1</td><td>2 students: no ID, no attendance either day</td></tr>
+    <tr><td>3</td><td>1 student absent Day 1, present Day 2</td></tr>
+    <tr><td>4</td><td>1 student: attendance "N/A", no ID</td></tr>
+    <tr><td>5</td><td>1 student absent Day 2 with MC; 1 late both days and left early (rated 2/10 by team); 1 present but rated 3/10</td></tr>
+    <tr><td>6</td><td>1 student: attendance blank, 0 participation</td></tr>
+    <tr><td>9</td><td>1 student: attendance blank, 0 participation</td></tr>
+  </table>
+  <div class="note">Decide before grading: does a one-day absence (Group 3) count as absent? Does an MC (Group 5) get special consideration rather than 0?</div>
+
+  <h2>Steps for next trimester</h2>
+  <ol class="steps">
+    <li><b>Before the sprint:</b> check the board template still has the team table with an attendance column per day, and tell students on Day 1 that this table is the attendance record and a missing name means 0.</li>
+    <li><b>After submission, download the boards.</b> Blackboard Ultra can't bulk-download group submissions ("Download Results" in Grade Centre is only a grades spreadsheet). Ask Claude to download my groups one by one in Chrome into a <code>Design Sprint Groups 1-11</code> folder in Downloads, renamed "Group 01 - …". Each board is 100–700 MB; some groups also type Figma links into the text box — save those too.</li>
+    <li><b>Pull the attendance evidence.</b> The boards are too big to read on screen, so ask Claude to cut out and enlarge each group's team table into the <code>Attendance evidence</code> folder. Keep these in case a student disputes a 0.</li>
+    <li><b>Get the Presentation marks</b> from the Challenges-groups tab once moderated, and rank my groups by them.</li>
+    <li><b>Look at the other markers' rows</b> in Designsprint_marking (and this page's snapshot) to see their range.</li>
+    <li><b>Fill B–F for my groups</b> using the rule above; Teamwork 100. Ask Claude to read each board and nudge each criterion to its real strengths and weaknesses.</li>
+    <li><b>Check the totals keep the Presentation order.</b> If two groups swap, adjust by a point or two.</li>
+    <li><b>Key into Blackboard</b> group by group: tick the level and type the percentage for each criterion. Override the absent students to 0 individually. Do not post.</li>
+  </ol>
+
+  <h2>Things that caught me out</h2>
+  <ul>
+    <li>Edits Claude makes in a shared sheet appear live to everyone, under my name, with no "AI" label. Undo anything wrong at once; it stays in Version history.</li>
+    <li>Several groups had rows already filled in early; overwriting them is fine but note the old values first.</li>
+    <li>Boards often contain unsourced statistics and copy-paste slips (persona names changing). Worth noting in feedback; they're signs of unverified AI-generated content.</li>
+    <li>Feedback text is optional for this assessment; the marks are what matter.</li>
+  </ul>
+
+  <footer>Written 2 Dec 2026 after the TR3 2026 Design Sprint · update after each trimester</footer>
+</main>
+</body>
+</html>
