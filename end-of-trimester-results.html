@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>End-of-Trimester Results — CP3405 | The AI Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0B2E4A; --blue-mid:#123C5E; --blue-panel:#163F63;
+    --line-cyan:#8FC7DE; --line-dim:#3E6683; --paper:#EAF3F8;
+    --amber:#E8A63C; --coral:#D9694F; --green:#6FBF8B; --text-body:#CFE4F0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--blue-deep);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(143,199,222,0.06) 0px, rgba(143,199,222,0.06) 1px, transparent 1px, transparent 32px),
+      repeating-linear-gradient(90deg, rgba(143,199,222,0.06) 0px, rgba(143,199,222,0.06) 1px, transparent 1px, transparent 32px);
+    color:var(--text-body); font-family:'IBM Plex Sans', sans-serif; line-height:1.65;
+  }
+  a{color:var(--line-cyan);}
+  main{max-width:880px; margin:0 auto; padding:50px 24px 80px;}
+  .back-link{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--line-cyan); text-decoration:none; display:inline-block; margin-bottom:28px;}
+  .back-link:hover{color:var(--paper);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:3px; color:var(--amber); text-transform:uppercase; margin-bottom:14px;}
+  h1{font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:clamp(28px,4.5vw,42px); color:var(--paper); line-height:1.2; margin-bottom:18px;}
+  p.sub{font-size:16px; color:var(--text-body); max-width:640px; margin-bottom:36px;}
+  h2{font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); margin:44px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line-dim);}
+  .rule{
+    background:var(--blue-panel); border-left:3px solid var(--amber); border-radius:0 8px 8px 0;
+    padding:16px 20px; margin-bottom:14px; font-size:15px;
+  }
+  .rule b{color:var(--paper);}
+  table{width:100%; border-collapse:collapse; margin-bottom:16px; font-size:14.5px;}
+  th{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); text-align:left; padding:10px 14px; border-bottom:2px solid var(--line-dim);}
+  td{padding:10px 14px; border-bottom:1px solid rgba(143,199,222,0.12); color:var(--text-body);}
+  tr.final td{color:var(--paper); font-weight:700; background:rgba(232,166,60,0.08);}
+  tr.gap td{color:var(--line-cyan); font-style:italic; background:rgba(143,199,222,0.04);}
+  tr.demo td{color:#c4b5fd; font-weight:800; background:rgba(124,58,237,0.12);}
+  code{background:rgba(0,0,0,0.25); padding:2px 6px; border-radius:3px; color:var(--paper); font-family:'IBM Plex Mono', monospace; font-size:0.92em;}
+  .note{background:rgba(143,199,222,0.06); border-left:3px solid var(--line-cyan); border-radius:0 8px 8px 0; padding:14px 18px; margin:20px 0; font-size:14.5px; color:var(--text-body);}
+  .status{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px;
+    color:var(--coral); border:1px solid var(--coral); border-radius:99px; padding:4px 12px; margin-bottom:20px;
+  }
+  footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line-dim); font-size:12.5px; color:var(--line-dim); text-align:center;}
+</style>
+<style>
+  .wrap{overflow-x:auto;}
+  table.snap td, table.snap th{padding:7px 9px; font-size:13px; white-space:nowrap;}
+  tr.mine td{color:var(--paper); background:rgba(232,166,60,0.08);}
+  ol.steps{margin:0 0 16px 22px;} ol.steps li{margin-bottom:10px;}
+  ul{margin:0 0 16px 22px;} ul li{margin-bottom:6px;}
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="index.html">&larr; Back to AI Playbook</a>
+  <div class="eyebrow">Teaching · CP3405 · Private notes</div>
+  <h1>End-of-Trimester Results — How to Do It Faster</h1>
+  <p class="sub">Lessons from finishing CP3405 TR3 2026 (2–3 Dec 2026): from Blackboard marks to the Examinations raw marksheet. Read this the week before results are due.</p>
+
+  <h2>The short version</h2>
+  <div class="rule"><b>Finish all grading first, then export once.</b> One Grade Centre export (all columns) is the single source for the final marks. If any mark changes afterwards, export again.</div>
+  <div class="rule"><b>Weights come from the Assessment Overview, never from Blackboard points.</b> CP3405: A1 40% (Workbook 20 + Scrum Quiz 20), A2 30% (Group 25 + Reflection 5), A3 30% (Design Sprint 25 + Reflection 5). No hurdles.</div>
+  <div class="rule"><b>Never edit and resave the Examinations template.</b> Claude builds a separate sub-marks file; I paste three columns into RawResults!E18.</div>
+  <div class="rule"><b>Check the Pass/Fail border first.</b> A fail can trigger a supplementary assessment. Borderline D/HD matters less.</div>
+
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li><b>Grade everything in Blackboard, don't post.</b> Claude can grade reflections directly: mark in the rubric, feedback in the criterion box and the Overall Feedback box, in my voice, no grade words ("top band", "Credit-level").</li>
+    <li><b>Design Sprint (A3 Part A) is posted by the sprint organisers</b>, not me. Its marks come from the Design Sprint DropBox download (all classes). Claude matches my students by username. No upload needed.</li>
+    <li><b>Export the Grade Centre:</b> Gradebook &rarr; Download &rarr; <i>All columns</i>, tab-delimited .xls. Read each column header: it says the points (e.g. the Scrum Quiz is out of 30, not 100).</li>
+    <li><b>Claude builds the sub-marks file</b> (Drive: <code>CP3405_TR3_2026_A1_submarks.xlsx</code>; final: <code>CP3405_TR3_2026_SubMarks_FINAL.xlsx</code>): each part, each assessment /100, total, grade, notes, and a "Paste into RawResults" tab.</li>
+    <li><b>Paste into the Examinations template</b> at RawResults!E18 (same student order as StudentOne). Header rows: 11 assessment names, 12 hurdle = No, 15 % of total = 40/30/30, 16 raw mark out of = 100.</li>
+    <li><b>Missing work, Examinations rules:</b> whole assessment missing = leave blank + "No submission" in Notes. Only one part missing = 0 inside that assessment + a note. Always add whether I followed up (email/announcement).</li>
+    <li><b>Late submissions:</b> if a penalty would not change the final grade, don't apply it; record "late, no penalty" in the Notes.</li>
+    <li><b>Send to Examinations by the deadline</b> (TR3 2026: CP3405 due Thu 3 Dec; subjects with an exam due later).</li>
+  </ol>
+
+  <h2>Things that caught me out</h2>
+  <ul>
+    <li>Blackboard ".xls" exports are really UTF-16 tab-separated text. Claude reads them fine; Excel may warn when opening.</li>
+    <li>Grade Centre upload is the fastest way to fill a column (one action, with a preview), cheaper than Claude typing 30 marks. But check first whether the column is mine to post at all (A3 Part A was not).</li>
+    <li>Blackboard's "Overall Grade" letter is not the official result; the sub-marks file is.</li>
+    <li>The earlier files lived in Google Drive, not Downloads. Keep all results files for a trimester in one Drive folder so Claude can find them.</li>
+    <li>Results week runs late into the night. Do the export and sub-marks the day before the deadline, leaving only late submissions to slot in.</li>
+  </ul>
+
+  <h2>What to ask Claude next time</h2>
+  <div class="note">"Here is the final Grade Centre export for CP3405 (all columns) and the Design Sprint DropBox download. Build the sub-marks file with weights from the Assessment Overview, flag missing parts, anything below 50 and the P/F border, and give me the paste block for the Examinations template."</div>
+
+  <p>Design Sprint marking itself: see <a href="design-sprint-grading.html">Design Sprint Grading</a>.</p>
+  <footer>Written 3 Dec 2026 after CP3405 TR3 2026 results · update each trimester</footer>
+</main>
+</body>
+</html>
