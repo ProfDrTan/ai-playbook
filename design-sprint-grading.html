@@ -135,7 +135,7 @@
     <li><b>Before the sprint:</b> check the board template still has the team table with an attendance column per day, and tell students on Day 1 that this table is the attendance record and a missing name means 0.</li>
     <li><b>After submission, download the boards.</b> Blackboard Ultra can't bulk-download group submissions ("Download Results" in Grade Centre is only a grades spreadsheet). Ask Claude to download my groups one by one in Chrome into a <code>Design Sprint Groups 1-11</code> folder in Downloads, renamed "Group 01 - …". Each board is 100–700 MB; some groups also type Figma links into the text box — save those too.</li>
     <li><b>To view a board yourself, open it in Microsoft Edge</b> (Petteri's tip, TR3 2026). Other PDF readers fail on these huge single-page boards. Expect up to ~40 seconds to render, and refresh if it goes blank while scrolling.</li>
-    <li><b>Pull the attendance evidence.</b> The boards are too big to read on screen, so ask Claude to cut out and enlarge each group's team table into the <code>Attendance evidence</code> folder. Keep these in case a student disputes a 0.</li>
+    <li><b>Pull the attendance evidence.</b> The boards are too big to read on screen, so either zoom in Edge or ask Claude to cut out and enlarge each group's team table into the <code>Attendance evidence</code> folder. Keep these in case a student disputes a 0.</li>
     <li><b>Get the Presentation marks</b> from the Challenges-groups tab once moderated, and rank my groups by them.</li>
     <li><b>Look at the other markers' rows</b> in Designsprint_marking (and this page's snapshot) to see their range.</li>
     <li><b>Fill B–F for my groups</b> using the rule above; Teamwork 100. Ask Claude to read each board and nudge each criterion to its real strengths and weaknesses.</li>
@@ -143,12 +143,37 @@
     <li><b>Key into Blackboard</b> group by group: tick the level and type the percentage for each criterion. Presentation takes whole numbers only, so round the sheet mark. Blackboard weights the criteria (14%, Presentation 16%), so its totals differ from the sheet by a fraction of a point; that is expected. Then apply the attendance rule as individual overrides. Do not post.</li>
   </ol>
 
+  <h2>Reading the boards: two ways</h2>
+  <p>Every TR3 2026 board was one giant page (about 10 m wide; Group 9 was 45 m). Most PDF readers show it as specks or fail ("PDF display issue" on other markers' rows).</p>
+  <table>
+    <tr><th>Way</th><th>Who does it</th><th>Good for</th><th>Limits</th></tr>
+    <tr><td><b>Open in Microsoft Edge</b></td><td>Me, by hand</td><td>Seeing the board as designed: sketches, prototype screens, layout, attendance dots</td><td>~40 s to render; refresh if blank; slow to compare 11 groups</td></tr>
+    <tr><td><b>Text read by Claude</b></td><td>Claude, no manual work</td><td>Reading every sticky note across all groups quickly; comparing groups; spotting unsourced figures and contradictions</td><td>Misses anything that is only an image; nobody should do the text extraction by hand</td></tr>
+  </table>
+  <div class="note"><b>Use both:</b> skim each board in Edge for the visuals; ask Claude to read and compare the text and draft the marks. If a colleague asks how I marked: boards viewed in Edge, marks anchored to the live presentations, calibrated against the other markers in the shared sheet.</div>
+
+  <h2>Blackboard navigation</h2>
+  <ul>
+    <li>Search is a partial match: "2" or "Group 2" also brings up 12, 20–29, 32.</li>
+    <li>To go group by group without typing: open any group, then use the <b>‹ ›</b> arrows at top right (maximise the window or they hide), or the round <b>›</b> button at far left for the full group list.</li>
+    <li>Groups sort as text (1, 10, 11 … 19, 2, 20 …). <b>Fix for next trimester:</b> name groups with two digits — Group 01 … Group 09 — when they are set up.</li>
+    <li>Individual overrides (0, half marks) go in each student's grade box in the group member list at the bottom of the grading panel; type the mark and press Enter.</li>
+  </ul>
+
+  <h2>Ask students for next trimester</h2>
+  <ul>
+    <li>Export the board as a multi-page PDF (one page per phase), not one giant page — or submit a view-only Figma link alongside it.</li>
+    <li>Keep the team attendance table with a column per day; it is the attendance record.</li>
+  </ul>
+
   <h2>Things that caught me out</h2>
   <ul>
     <li>Edits Claude makes in a shared sheet appear live to everyone, under my name, with no "AI" label. Undo anything wrong at once; it stays in Version history.</li>
     <li>Several groups had rows already filled in early; overwriting them is fine but note the old values first.</li>
     <li>Boards often contain unsourced statistics and copy-paste slips (persona names changing). Worth noting in feedback; they're signs of unverified AI-generated content.</li>
     <li>Feedback text is optional for this assessment; the marks are what matter.</li>
+    <li>Claude reads files directly, so it did not notice the boards were unviewable on screen. When working with Claude on files, ask early: "how will this look to me?" — the simple fix (Edge) came from Petteri.</li>
+    <li>Blackboard totals differ from the sheet by a fraction of a point (weights and whole-number Presentation). Expected; the ranking is what to check.</li>
   </ul>
 
   <footer>Written 2 Dec 2026 after the TR3 2026 Design Sprint · update after each trimester</footer>
