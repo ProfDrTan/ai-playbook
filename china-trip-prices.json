@@ -1231,6 +1231,16 @@
       "score_gz_m7_mihua": 9.2,
       "score_sz_s1": 9.4,
       "notes": "Trip.com, booked room types, cheapest FC rate. No drop >=3% (GZ -0.9%, SZ +6.1%, HZ +6.9%)."
+    },
+    {
+      "date": "2026-12-03",
+      "hz_intercity_myr": 488,
+      "gz_m7_mihua_cny": 1805,
+      "sz_s1_cny": 1256,
+      "score_hz_intercity": 9.8,
+      "score_gz_m7_mihua": 9.2,
+      "score_sz_s1": 9.4,
+      "notes": "Trip.com, booked room types, cheapest FC rate. No drop >=3% (GZ -0.9%, SZ +6.1%, HZ +8.0%)."
     }
   ],
   "reviews_note": "Trip.com guest-review snapshots (sg/my/us/se trip.com review pages; Libai from ctrip.com, 5-point scale). score, count, negative = Trip.com 'Negative reviews' filter count; issues = complaints seen in recent reviews.",
