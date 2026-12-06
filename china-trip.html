@@ -1195,7 +1195,7 @@ const FX={date:"28 Nov 2026",CNY:5.156,MYR:3.193};const toS=(v,c)=>c==="SGD"?v:v
 const SAV=[
 ["22 Nov","Guangzhou: switched Vienna Hotel to Mihua Apartment (in-room washer)","Vienna S$433.15 prepaid on Mastercard","Mihua CNY 1,822 on DBS UnionPay",toS(433.15,"SGD")-toS(1822,"CNY"),"Done"],
 ["22 Nov","Mihua paid on DBS UnionPay for 5% cashback","No cashback","5% of CNY 1,822 = CNY 91.10",toS(91.10,"CNY"),"Expected – check DBS statement"],
-["28 Nov","Shenzhen: Zunxiang·Yaju price dropped, rebooked same room and dates (final booking 1578952091318563)","CNY 1,323 less 5% UnionPay cashback = CNY 1,256.85","CNY 1,184 on DBS UnionPay less 5% = CNY 1,124.80",toS(1256.85-1124.80,"CNY"),"Done (5% expected on statement)"]];
+["28 Nov","Shenzhen: Zunxiang·Yaju price dropped, rebooked same room and dates (final booking 1578952091318563)","CNY 1,323 less 5% UnionPay cashback = CNY 1,256.85","CNY 1,184 on DBS UnionPay less 5% = CNY 1,124.80",toS(1256.85-1124.80,"CNY"),"Done (5% expected on statement)"],["1 Dec","FX loss on the cancelled Zunxiang booking (DBS statement): CNY 1,323 was charged as S$265.00 and refunded as S$248.32","S$265.00 out","S$248.32 back",-16.68,"Actual, DBS statement"]];
 const PROT=[["Mihua: booked Exquisite Queen at CNY 1,822 on 22 Nov. That room type is no longer sold; cheapest free-cancellation room on 28 Nov is CNY 2,007",toS(2007-1822,"CNY")]];
 const PEND=[
 ["IntercityHotel Hangzhou","MYR 451.66 on Visa ≈ "+S(toS(451.66,"MYR")),"CNY 738 (same Superior Queen + eSIM, free cancel to 9 Dec 18:00) on UnionPay less 5% = CNY 701.10 ≈ "+S(toS(701.10,"CNY")),toS(451.66,"MYR")-toS(701.10,"CNY"),"Only worth it on UnionPay. In CNY on EVOL it would cost more than you paid."],
