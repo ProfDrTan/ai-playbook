@@ -832,7 +832,7 @@ body.fsopen{overflow:hidden}
   <button data-view="szh" aria-pressed="false">Shenzhen hotels + HK</button>
   <button data-view="dtr" aria-pressed="false">Day trips</button>
   <button data-view="notes" aria-pressed="false">Notes &amp; checklist</button>
-  <button data-view="flights" aria-pressed="false">✈ Flight bookings</button><button data-view="expenses" aria-pressed="false">Expenses</button><button data-view="savings" aria-pressed="false">💰 Savings &amp; lessons</button>
+  <button data-view="flights" aria-pressed="false">✈ Flight bookings</button><button data-view="expenses" aria-pressed="false">Expenses</button><button data-view="savings" aria-pressed="false">💰 Savings &amp; lessons</button><button data-view="journal" aria-pressed="false">📓 Journal</button>
 </div>
 <div class="strip" id="strip" role="group" aria-label="Days"></div>
 
@@ -1349,9 +1349,26 @@ function setFull(on){const mb=document.querySelector(".mapbox"),b=document.getEl
 document.getElementById("fsbtn").onclick=()=>setFull(!document.querySelector(".mapbox").classList.contains("full"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".mapbox.full"))setFull(false)});
 function setPressed(id){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===id));document.querySelectorAll(".strip button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===id));if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);}
+
+const JOURNAL=[
+ {d:"2026-12-13",t:"10:50",type:"Food",name:"Dim Dou Duk 点都德 (Beijing Road area)",zh:"点都德",p:[23.12607,113.27153],
+  cost:null,cur:"CNY",
+  what:"Dim sum breakfast (饮早茶 / 叹茶).",
+  unique:"Founded 1933; certified Guangzhou Time-honoured Brand (广州老字号) and an intangible-cultural-heritage protection unit. The name is Cantonese for ‘everything is good’ (点都得). Classic Cantonese ‘yat zung loeng gin’ (一盅两件: one pot of tea, two baskets of dim sum). The ‘Four Heavenly Kings’ of morning tea: har gow, siu mai, char siu bao and egg tart.",
+  note:"Pinned from your phone's GPS at 10:53. Branch name and bill still to add."}
+];
+function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
+ const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
+ const totTxt=Object.keys(tot).length?Object.entries(tot).map(([c,v])=>c+" "+v.toFixed(2)).join(" · "):"no costs logged yet";
+ return `<h2>📓 Travel journal</h2><div class="sub">Places visited, what they cost and what made them special. ${JOURNAL.length} entr${JOURNAL.length==1?"y":"ies"} · ${totTxt}</div>`+
+ Object.keys(by).sort().map(d=>`<h3 class="ph">${new Date(d+"T00:00").toDateString()}</h3><ol class="stops">`+by[d].map((e,i)=>`<li style="--c:#B5352B"><span class="n">${JOURNAL.indexOf(e)+1}</span><div><b>${e.t} · ${e.name}</b><p><b>${e.type}</b> · ${e.what}</p><p><b>Cost:</b> ${e.cost!=null?e.cur+" "+e.cost.toFixed(2):"to add"}</p><p><b>Unique:</b> ${e.unique}</p><p style="opacity:.75">${e.note||""}</p></div></li>`).join("")+`</ol>`).join("");}
+function drawJournal(){window._redraw=drawJournal;initMap();if(!MAP)return;LAY.clearLayers();if(TILES)TILES.setOpacity(1);const pts=[];
+ JOURNAL.forEach((e,i)=>{mk(e.p,String(i+1),"mbig",`${i+1}. ${e.name}`,"right").addTo(LAY);pts.push(e.p)});
+ if(pts.length==1)MAP.setView(pts[0],16);else if(pts.length)MAP.fitBounds(pts,{padding:[40,40]});}
 function show(id){const mb=document.querySelector(".mapbox"),mn=document.querySelector(".main");if(mb.classList.contains("full"))setFull(false);mb.style.display="";mn.style.gridTemplateColumns="";setPressed(id);
  if(id==="flights"){mb.style.display="none";mn.style.gridTemplateColumns="1fr";panel.innerHTML=flHTML();return}
  if(id==="expenses"){mb.style.display="none";mn.style.gridTemplateColumns="1fr";panel.innerHTML=expHTML();return}
+ if(id==="journal"){drawJournal();document.getElementById("mapTitle").innerHTML="<b>Travel journal</b>";document.getElementById("scaleTxt").textContent="Where you have been";panel.innerHTML=jHTML();return}
  if(id==="savings"){mb.style.display="none";mn.style.gridTemplateColumns="1fr";panel.innerHTML=savHTML();return}
  
  if(id==="notes"){drawOverview("all");document.getElementById("mapTitle").innerHTML="<b>Whole trip</b>";document.getElementById("scaleTxt").textContent="";panel.innerHTML=NOTES;drawChk();return}
