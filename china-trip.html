@@ -1365,7 +1365,12 @@ const JOURNAL=[
   cost:20,cur:"CNY",
   what:"Short rest stop with tea, on the way to Yongqingfang. Order by scanning the QR code at the counter.",
   unique:"Chaoshan-style tea bar: the sign says ‘from Chaoshan, Dancong only’ (来自潮汕 专做单丛). Dancong (单丛) is Phoenix single-bush oolong from Chaozhou in eastern Guangdong. Old-Canton décor: green glazed balusters and lattice tiles.",
-  note:"Pinned from your phone's GPS at 14:36. Paid CNY 20.00 at 14:40, UnionPay ••9358, payment fee waived."}
+  note:"Pinned from your phone's GPS at 14:36. Paid CNY 20.00 at 14:40, UnionPay ••9358, payment fee waived."},
+ {d:"2026-12-13",t:"15:26",type:"Attraction",name:"Yongqingfang 永庆坊 (Enning Road / Duobao Street)",zh:"永庆坊",p:[23.11395,113.240843],
+  cost:0,cur:"CNY",
+  what:"Strolled the restored Xiguan lanes and arcade streets; free to enter. Bruce Lee’s ancestral home and the Cantonese Opera Art Museum are inside.",
+  unique:"Guangzhou’s first intangible-cultural-heritage cluster: restored qilou arcade buildings with Lingnan-baroque gables (the 永庆坊 gable with ceramic scrollwork), now shops and cafés. Bruce Lee’s ancestral home at 13 Yongqing 1st Lane was saved from demolition and turned into a museum.",
+  note:"Pinned from your phone's GPS at 15:26 (Duobao Street). Free entry."}
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
