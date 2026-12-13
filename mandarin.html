@@ -60,7 +60,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--seal);outline-offse
 .zchips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
 .zchip{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;font:inherit}
 .zchip.core{border:2px solid var(--gold)}.zcz{font-family:"Noto Serif SC",serif;font-weight:700;font-size:36px;line-height:1.1}.zcm{font-size:11px;color:var(--muted);max-width:80px;line-height:1.2}
-.kbigpic{font-size:17px;margin:6px 0}.zpt{font-size:13px;font-weight:600;color:var(--jade);text-align:left;margin-top:8px}
+.kbigpic{font-size:17px;margin:6px 0}.zt{cursor:pointer;border-bottom:2px dotted var(--gold);border-radius:2px}.zt:active{background:var(--water)}.zrow b .zt{border-bottom-width:1px}.zpt{font-size:13px;font-weight:600;color:var(--jade);text-align:left;margin-top:8px}
 .zw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 10px 20px}
 .zwbox{position:relative;background:var(--panel);color:var(--ink);border-radius:14px;padding:14px;width:min(380px,100%);text-align:center}
 .zwx{position:absolute;right:8px;top:8px;border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer}
@@ -193,7 +193,7 @@ function kRender(){const b=kBox(),n=ZK.length,got=Object.values(b).filter(v=>v>0
   const front=kst.rev?`<div class="en kfront">${c[4]}</div>`:`<div class="zh${big}">${c[2]}</div>`;
   const back=`${kst.rev?`<div class="zh${big}">${c[2]}</div>`:""}<div class="py">${c[3]}</div>${kst.rev?"":`<div class="en">${c[4]}</div>`}${c[0]==="pic"?`<div class="zpl kbigpic">${c[5]}</div>`:(c[5]?`<div class="kparts">🧩 ${c[5]}</div>`:"")}${c[0]==="pic"?"":zPics(c[2])}${c[0]==="app"?`<div class="kwords">${c[6].split(" · ").map(r=>{const [a,e]=r.split(" = ");const i=a.indexOf(" ");const w=a.slice(0,i),p=a.slice(i+1);return `<div class="kw"><button class="kws" data-say="${w.replace("/"," ")}" aria-label="Listen to ${w}">🔊</button><div><div class="kwz">${w}</div><div class="kwp">${p}</div><div class="kwe">${e}</div></div></div>`}).join("")}</div>`:(c[6]?`<div class="ktip">💡 ${c[6]}</div>`:"")}`;
   const dots=bx===undefined?"new":bx===0?"↺ not yet":"●".repeat(Math.min(bx,4))+"○".repeat(Math.max(0,4-bx));
-  body=tbar+`<div class="zcard" id="kcard"><div class="zsit">${kst.deck==="review"?ZKD.find(d=>d[0]===c[0])[1].replace(/^\d /,"")+(c[1]!=="Signs"?" · "+c[1]:""):c[1]}</div>${front}${kst.show?back:`<div class="hint">${kst.rev?"Recall the Chinese, say it, then tap":"LOOK · SPLIT · STORY · SAY, then tap to check"}</div>`}<div class="zpos">${kst.i+1} / ${o.length} · ${dots}</div></div>
+  body=tbar+`<div class="zcard" id="kcard"><div class="zsit">${kst.deck==="review"?ZKD.find(d=>d[0]===c[0])[1].replace(/^\d /,"")+(c[1]!=="Signs"?" · "+c[1]:""):c[1]}</div>${front}${kst.show?back:`<div class="hint">${kst.rev?"Recall the Chinese, say it, then tap":"Tap the character to see it written · tap elsewhere to check"}</div>`}<div class="zpos">${kst.i+1} / ${o.length} · ${dots}</div></div>
   <div class="zbtns"><button id="kprev">◀ Prev</button><button id="ksay">🔊 Listen</button><button id="kwrite">✍ Write</button><button id="krev" aria-pressed="${kst.rev}">⇄ Flip direction</button><button id="knext">Next ▶</button></div>
   <div class="zbtns z2"><button id="kagain">Not yet ↺</button><button id="kgot">Got it ✓</button></div>`}}
  panel.innerHTML=`<h2>Mandarin practice 普通话</h2>${kSwitch()}<div class="sub">${n} character cards · ${got} got · ${rv} to review</div>
@@ -262,7 +262,7 @@ function zRender(){if(zmode==="chr"){kRender();return}const deck=zDeck();if(zst.
  <div class="ztabs">${ZCATS.map(t=>`<button data-z="${t}" aria-pressed="${t===zst.cat}">${t}</button>`).join("")}</div>
  ${zst.cat==="By day"?`<div class="ztabs zdays">${ZD.map(g=>`<button data-zd="${g.d}" aria-pressed="${g.d===zst.day}">${g.t.split(" · ")[0]}</button>`).join("")}</div>`:""}
  <h3 class="zhead">${head} <span>(${deck.length} phrases)</span></h3>
- <div class="zcard" id="zcard"><div class="zsit">${c[0]}</div><div class="zh">${c[1]}</div>${zst.show?`<div class="py">${c[2]}</div><div class="en">${c[3]}</div>${zPics(c[1])}`:`<div class="hint">Say it aloud, then tap the card to check</div>`}<div class="zpos">${zst.i+1} / ${deck.length}${k[c[1]]?" · ✓ got it":""}</div></div>
+ <div class="zcard" id="zcard"><div class="zsit">${c[0]}</div><div class="zh">${c[1]}</div>${zst.show?`<div class="py">${c[2]}</div><div class="en">${c[3]}</div>${zPics(c[1])}`:`<div class="hint">Tap a character to see it written · tap elsewhere on the card to check</div>`}<div class="zpos">${zst.i+1} / ${deck.length}${k[c[1]]?" · ✓ got it":""}</div></div>
  <div class="zbtns"><button id="zprev">◀ Prev</button><button id="zsay">🔊 Listen</button><button id="zwrite">✍ Write</button><button id="zshow">📱 Show</button><button id="znext">Next ▶</button></div>
  <div class="zbtns z2"><button id="zagain">Not yet – keep practising</button><button id="zgot">Got it ✓</button></div>
  <div class="zlist">${Object.entries(groups).map(([g,rows])=>`<div class="zgrp">${g}</div>${rows.map(([x,i])=>`<div class="zrow"><button data-zs="${i}" aria-label="Listen">🔊</button><button data-zb="${i}" aria-label="Show large">📱</button><div><b>${x[1]}</b> <span>${x[2]}</span><br>${x[3]}${k[x[1]]?" ✓":""}</div></div>`).join("")}`).join("")}</div>`;
@@ -281,7 +281,16 @@ function zRender(){if(zmode==="chr"){kRender();return}const deck=zDeck();if(zst.
  document.getElementById("zgot").onclick=()=>{zSetKnown(c[1],true);zst.i++;zst.show=false;zRender()};}
 (function(){const g=Object.fromEntries(ZD.map(x=>[x.d,x]));const cp=(k,d,t)=>({...g[k],d,t});
  const n=[g.d10,{...g.d11,x:g.d11.x.concat(g.d12.x),t:"Fri 11 · West Lake (+ optional Lingyin & Longjing)"},cp("d13","d12","Sat 12 · High-speed train to Guangzhou"),cp("d14","d13","Sun 13 · Yum cha & Old Canton"),cp("d16","d14","Mon 14 · Shunde food & Foshan"),g.d15,cp("d14","d16","Wed 16 · Spare food day"),g.d17,g.d18,g.d19,g.d20,g.d21];ZD.length=0;ZD.push(...n)})();
-zRender();
+/* Every Chinese character in the practice panel is tappable: tap = watch it written + practise */
+const ZTSEL="#panel .zh,#panel .zrow b,#panel .kwz,#panel .ktip,#panel .kparts";
+function zTapify(){document.querySelectorAll(ZTSEL).forEach(el=>{if(el.dataset.zt)return;el.dataset.zt=1;const word=el.textContent;
+ const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{if(!/[\u3400-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();
+  n.data.split(/([\u3400-\u9fff])/).forEach(t=>{if(!t)return;if(/^[\u3400-\u9fff]$/.test(t)){const sp=document.createElement("span");sp.className="zt";sp.dataset.zw=t;sp.dataset.word=word;sp.textContent=t;f.append(sp)}else f.append(t)});
+  n.replaceWith(f)})})}
+new MutationObserver(zTapify).observe(document.getElementById("panel"),{childList:true,subtree:true});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".zt");if(!t)return;e.preventDefault();e.stopPropagation();zWrite(t.dataset.zw,t.dataset.word)},true);
+zRender();zTapify();
 </script>
 </body>
 </html>
