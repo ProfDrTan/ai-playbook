@@ -1360,7 +1360,12 @@ const JOURNAL=[
   cost:null,cur:"CNY",
   what:"Visited the clan hall, now the Guangdong Folk Arts Museum. 34 Enlong Li, Zhongshan 7th Rd, Liwan (Chenjiaci metro, Line 1).",
   unique:"Built 1888–1894 in the late Qing dynasty with donations from Chen clan members across 72 Guangdong counties, as an academy for clan youths preparing for the imperial exams; named an ‘academy’ to get round Qing rules on clan halls. Now a national-level protected heritage site housing the Guangdong Folk Arts Museum, famous for Lingnan wood, brick, stone and ceramic-ridge carvings. A fitting stop for a 陈.",
-  note:"Pinned from your phone's GPS at 13:33. Ticket cost still to add."}
+  note:"Pinned from your phone's GPS at 13:33. Ticket cost still to add."},
+ {d:"2026-12-13",t:"14:36",type:"Break",name:"CHAYUESHAN tea shop (Longjin West Rd, near Yongqingfang)",zh:"",p:[23.117883,113.241795],
+  cost:null,cur:"CNY",
+  what:"Short rest stop with tea, on the way to Yongqingfang. Order by scanning the QR code at the counter.",
+  unique:"Chaoshan-style tea bar: the sign says ‘from Chaoshan, Dancong only’ (来自潮汕 专做单丛). Dancong (单丛) is Phoenix single-bush oolong from Chaozhou in eastern Guangdong. Old-Canton décor: green glazed balusters and lattice tiles.",
+  note:"Pinned from your phone's GPS at 14:36. Cost still to add."}
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
