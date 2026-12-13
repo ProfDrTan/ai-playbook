@@ -1351,11 +1351,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelec
 function setPressed(id){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===id));document.querySelectorAll(".strip button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===id));if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);}
 
 const JOURNAL=[
- {d:"2026-12-13",t:"10:50",type:"Food",name:"Dim Dou Duk 点都德 (Beijing Road area)",zh:"点都德",p:[23.12607,113.27153],
+ {d:"2026-12-13",t:"10:50",type:"Food",name:"Dim Dou Duk 点都德 (Beijing Road branch)",zh:"点都德",p:[23.12607,113.27153],
   cost:null,cur:"CNY",
-  what:"Dim sum breakfast (饮早茶 / 叹茶).",
+  what:"Dim sum breakfast for 2, ordered 10:53 (table 皇朝厅 B-853). Ordered: signature har gow 招牌虾饺皇, steamed chicken feet in lily sauce 百合酱蒸凤爪, lemon-scented beef balls 柠香牛肉球, soup-filled ginger xiaolongbao 灌汤姜汁小笼包.",
   unique:"Founded 1933; certified Guangzhou Time-honoured Brand (广州老字号) and an intangible-cultural-heritage protection unit. The name is Cantonese for ‘everything is good’ (点都得). Classic Cantonese ‘yat zung loeng gin’ (一盅两件: one pot of tea, two baskets of dim sum). The ‘Four Heavenly Kings’ of morning tea: har gow, siu mai, char siu bao and egg tart.",
-  note:"Pinned from your phone's GPS at 10:53. Branch name and bill still to add."}
+  note:"Pinned from your phone's GPS at 10:53. Order slip shows the Beijing Road branch (full name partly hidden). Bill amount still to add."}
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
