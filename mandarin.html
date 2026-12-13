@@ -169,7 +169,7 @@ function kRender(){const b=kBox(),n=ZK.length,got=Object.values(b).filter(v=>v>0
  <p class="kfix"><b>Fixed from your spreadsheet:</b> 时 is 日+寸 in simplified (only Hong Kong’s 時 has 寺). Macau, Taipa and Shekou ferry items removed. Stations changed to yours: 杭州西站, 广州东站, 福田站, 西九龙. Added a <i>My trip</i> set: 公园前, 岗厦, 尊享·雅居, 福田口岸, 后海, both airports. Duplicate 忄 and 門 cards merged.</p>
  <button class="kgo" data-kd="signs">Start with 1 Signs ▶</button></div>`}
  else{if(!kst.order)kOrder();const x=kst.list,o=kst.order;
-  const tops=kst.deck==="vocab"||kst.deck==="say"||kst.deck==="blocks"||kst.deck==="app"?["All",...new Set(ZK.filter(c=>c[0]===kst.deck).map(c=>c[1]))]:[];
+  const tops=kst.deck==="signs"||kst.deck==="vocab"||kst.deck==="say"||kst.deck==="blocks"||kst.deck==="app"?["All",...new Set(ZK.filter(c=>c[0]===kst.deck).map(c=>c[1]))]:[];
   const tbar=tops.length?`<div class="ztabs zdays">${tops.map(t=>`<button data-kt="${t}" aria-pressed="${t===kst.topic}">${t}</button>`).join("")}</div>`:"";
   if(!x.length){body=tbar+`<div class="zcard"><div class="hint">${kst.deck==="review"?"Nothing to review. Cards you mark “Not yet” wait here.":"No cards."}</div></div>`}
   else{if(kst.i>=o.length)kst.i=0;if(kst.i<0)kst.i=o.length-1;const c=x[o[kst.i]],bx=b[kId(c)],big=c[0]==="say"?" ksay":"";
