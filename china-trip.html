@@ -1405,7 +1405,12 @@ const JOURNAL=[
   cost:53.9,cur:"CNY",
   what:"Groceries: AEON own-brand German wheat beer 500 ml (¥3.9), Chilean pitted prunes 100 g (¥11.9), a netted cream fruit (¥8.2), 2 punnets of Yunnan blueberries (¥29.8, less ¥12 barcode discount), and a Chunjian tangor (¥12.1). 6 items.",
   unique:"A local supermarket right on top of 长寿路 Changshou Lu metro (Line 1), so no walking. Own-brand 特慧优 (Topvalu) beer at ¥3.9 a can.",
-  note:"Paid CNY 53.90 by Alipay at 18:37 (¥65.90 before the ¥12 discount). Receipt can be turned into a VAT e-invoice by scanning its QR in WeChat within 30 days; keep it for returns."}
+  note:"Paid CNY 53.90 by Alipay at 18:37 (¥65.90 before the ¥12 discount). Receipt can be turned into a VAT e-invoice by scanning its QR in WeChat within 30 days; keep it for returns."},
+ {d:"2026-12-14",t:"19:30",type:"Food",name:"Charcoal-stove Longjiang pork trotter rice 碳炉隆江猪脚饭 (Jiefang North Road)",zh:"隆江猪脚饭",p:[23.1289819,113.2621922],
+  cost:null,cur:"CNY",
+  what:"Dinner of Longjiang braised pork trotter on rice at a small local shop.",
+  unique:"Longjiang (隆江) is a town in the Chaoshan region of eastern Guangdong known for soy-braised trotters; 猪脚饭 shops are an everyday working-person's meal all over Guangzhou. Sign promises 肥而不腻: rich but not greasy.",
+  note:"Pinned from your phone's GPS at 19:31 (near 644 Jiefang North Road, Yuexiu). Bill still to add."}
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
