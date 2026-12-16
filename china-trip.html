@@ -1451,7 +1451,12 @@ const JOURNAL=[
   cost:61,cur:"CNY",
   what:"琉璃爆汁红烧乳鸽 liúlí bàozhī hóngshāo rǔgē (glass-glazed, juicy red-braised roast squab), 1 whole, cut 一开四 yī kāi sì (into quarters), ¥39; 龙眼炸猪肉 lóngyǎn zhá zhūròu (‘longan’ fried pork balls), ¥22. Table 大厅-4 dàtīng (main hall), 2 people.",
   unique:"Roast squab 乳鸽 rǔgē is a Guangdong signature; ‘琉璃 liúlí’ (coloured glaze) describes the glassy lacquered skin.",
-  note:"Bill ¥61, paid by Alipay 支付宝 Zhīfùbǎo at 17:41, no discount. Pinned at 大良钟楼 Dàliáng Zhōnglóu metro station."}
+  note:"Bill ¥61, paid by Alipay 支付宝 Zhīfùbǎo at 17:41, no discount. Pinned at 大良钟楼 Dàliáng Zhōnglóu metro station."},
+ {d:"2026-12-16",t:"18:42",type:"Food",name:"民信老铺 Mínxìn Lǎopù (华盖店 Huágài branch) · double-skin milk",zh:"民信老铺",p:[22.8421806,113.2477611],
+  cost:35,cur:"CNY",
+  what:"炸牛奶 zhá niúnǎi (fried milk, 3 pieces) ¥16; 半糖双皮奶 bàn táng shuāngpí nǎi, hot, dine-in 堂食 tángshí (half-sugar double-skin milk) ¥13 + 加红豆 jiā hóngdòu (red beans) ¥6. Table 13.",
+  unique:"Double-skin milk was born in Daliang: the milk is boiled and cooled twice, each time forming a ‘skin’ on top. Fried milk is the other Daliang milk classic.",
+  note:"Bill ¥35, opened 18:42, paid 18:43. Pinned at 大良钟楼 Dàliáng Zhōnglóu metro station."}
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
