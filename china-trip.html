@@ -1456,7 +1456,12 @@ const JOURNAL=[
   cost:35,cur:"CNY",
   what:"炸牛奶 zhá niúnǎi (fried milk, 3 pieces) ¥16; 半糖双皮奶 bàn táng shuāngpí nǎi, hot, dine-in 堂食 tángshí (half-sugar double-skin milk) ¥13 + 加红豆 jiā hóngdòu (red beans) ¥6. Table 13.",
   unique:"Double-skin milk was born in Daliang: the milk is boiled and cooled twice, each time forming a ‘skin’ on top. Fried milk is the other Daliang milk classic.",
-  note:"Bill ¥35, opened 18:42, paid 18:43. Pinned at 大良钟楼 Dàliáng Zhōnglóu metro station."}
+  note:"Bill ¥35, opened 18:42, paid 18:43. Pinned at 大良钟楼 Dàliáng Zhōnglóu metro station."},
+ {d:"2026-12-16",t:"19:18",type:"Food",name:"荔枝木烧鹅 lìzhīmù shāo'é · lychee-wood roast goose (restaurant name to confirm)",zh:"荔枝木烧鹅",p:[22.8421806,113.2477611],
+  cost:78,cur:"CNY",
+  what:"荔枝木烧鹅 (四分之一 sì fēn zhī yī, a quarter goose), 1 例 lì (portion), dine-in 堂食 tángshí, table 1号厅-106.",
+  unique:"Roasted over lychee wood 荔枝木 lìzhīmù, which gives the skin a sweet, fruity smoke: the classic Guangdong way to roast goose.",
+  note:"¥78 (as you told me; the slip is a 传菜单 chuáncài dān kitchen ticket with no price). Restaurant name and whether this was in Shunde still to confirm; pinned at 大良钟楼 Dàliáng Zhōnglóu for now."}
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
