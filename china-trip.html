@@ -1485,6 +1485,11 @@ const JOURNAL=[
   what:"Platform 14 站台 zhàntái, gate A14, coach 03 seats 02A + 02B, 2nd class. On board by 13:11 (selfie with Quennie).",
   unique:"This train continues across the border to Hong Kong West Kowloon. Passed 深圳北 Shēnzhèn Běi about 14:06; arrived 福田 Fútián about 14:21 (underground platform, photo 14:21), on time for the scheduled 14:20–14:22.",
   note:"Fare ¥164 for 2 is already in Bookings (order E479872930), so ¥0 here to avoid double counting."},
+ {d:"2026-12-17",t:"14:50",type:"Transport",name:"Shenzhen Metro 3-day pass 三日票 sān rì piào ×2 (深圳轨道交通 Shēnzhèn Guǐdào Jiāotōng, \"I ♥ SZ\" card), bought at 福田 Fútián",zh:"福田站",p:[22.540018,114.053337],
+  cost:150,cur:"CNY",
+  what:"Two cards at ¥75 each, one per person (一人一票 yī rén yī piào). First used on Line 11 福田 Fútián → 福星 Fúxīng (train at about 14:50).",
+  unique:"Card rules: unlimited rides on every Shenzhen metro line for 72 hours from the first gate entry. Business-class cars (商务车厢 shāngwù chēxiāng) and trams (有轨电车 yǒuguǐ diànchē) are not covered, and a large suitcase needs a separate luggage ticket (行李票 xínglǐ piào). Non-refundable. Must be first used by 28 Oct 2028.",
+  note:"72 hours from about 14:50 on 17 Dec runs out about 14:50 on 20 Dec, so the metro to the airport for AK127 on the morning of 21 Dec needs a normal fare. Card photos sent 17 Dec."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
