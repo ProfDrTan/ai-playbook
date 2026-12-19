@@ -1512,6 +1512,16 @@ const JOURNAL=[
   what:"Kei Tsz roast goose five-treasure rice 棋子烧鹅五宝饭 wǔbǎo fàn HK$76: roast goose 烧鹅 shāo'é, char siu 叉烧 chāshāo, poached chicken, red roast sausage slices and a salted egg 咸蛋 xiándàn on rice, plus blanched greens 油菜 yóucài HK$20. Total HK$96.",
   unique:"Hong Kong roast-meat shop (烧味 shāowèi). The placemat pushes its roast goose leg rice 双烧鹅髀饭 shuāng shāo'é bǐ fàn; 髀 bǐ is Cantonese for thigh.",
   note:"Receipt 008426, 19 Dec 17:29:14 (marked 更改 gēnggǎi, amended order), table 3, 1 person. Pin approximate (34 Mong Kok Rd, near Mong Kok MTR). Paid HK$96 in Hong Kong dollars."},
+ {d:"2026-12-19",t:"18:11",type:"Food",name:"金华冰厅 Jīnhuá Bīngtīng (Kam Wah Cafe), Prince Edward / Mong Kok",zh:"金华冰厅",p:[22.32402,114.17080],
+  cost:null,cur:"HKD",
+  what:"Two Hong Kong milk teas 奶茶 nǎichá (Black & White evaporated milk 黑白淡奶 Hēibái dànnǎi) and a pineapple bun 菠萝包 bōluó bāo split and filled with meat, lettuce and mayonnaise. Wall menu: fried rice and noodles HK$60–67, e.g. 干炒牛河 gānchǎo niúhé (dry-fried beef ho fun) HK$60, 星洲炒米 Xīngzhōu chǎomǐ (Singapore noodles) HK$60, 餐肉煎蛋汤面 cānròu jiāndàn tāngmiàn (luncheon meat and fried egg noodle soup) HK$37.",
+  unique:"Kam Wah is one of Hong Kong's best-known cha chaan teng (茶餐厅 chá cāntīng), famous for its pineapple buns; the calligraphy board on the wall calls them 金牌 jīnpái (gold medal). A handwritten sign says no outside food: 外带食物不得在金华内进食 wàidài shíwù bùdé zài Jīnhuá nèi jìnshí.",
+  note:"Photos 18:11–18:14, tagged Kowloon. Pin approximate. Bill amount not in the photos; paid in HKD."},
+ {d:"2026-12-19",t:"19:31",type:"Transport",name:"Back to Shenzhen: MTR East Rail Line 东铁线 Dōngtiě Xiàn towards 落马洲 Luòmǎzhōu (Lok Ma Chau)",zh:"落马洲站",p:[22.5148304,114.0656451],
+  cost:null,cur:"HKD",
+  what:"On the East Rail train heading north; the carriage screen shows the Lok Ma Chau branch (after 上水 Shàngshuǐ) as the destination, not 罗湖 Luóhú.",
+  unique:"Lok Ma Chau station links by footbridge to 福田口岸 Fútián Kǒu'àn (Futian Checkpoint), the same crossing used this morning, then Line 4 / Line 10 back into Futian.",
+  note:"Photo of the train screen 19:31. Octopus fare to add."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
