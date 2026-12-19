@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Stoic practice · 每日斯多葛练习</title>
+<meta name="description" content="A daily Stoic practice in English and Mandarin with pinyin, read aloud in both languages.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1716);--ink:light-dark(#141a1a,#e9efed);--mute:light-dark(#53605e,#9fb0ad);--field:light-dark(#1f3b3a,#1b302f);--on:#eef4f2;--seal:#c8322b;--card:light-dark(#f3f6f5,#17221f);--line:light-dark(#d9e2e0,#28403c);--hl:light-dark(#fff3c4,#3a3410)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.zh{font-family:"Noto Serif SC","Noto Serif CJK SC",serif;font-weight:500}
+ruby{ruby-position:over;margin:0 .05em}rt{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:.5em;color:var(--mute)}
+body.nopy rt{visibility:hidden}body.noen .en{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+header{background:var(--field);color:var(--on);padding:24px 0 26px}
+header h1{font-size:clamp(28px,7vw,42px);margin:0;line-height:1.1}
+header .zh{font-size:clamp(22px,6vw,34px);line-height:1.9}
+header rt{color:#b9ccc8}
+.box{margin-top:18px;border-left:6px solid var(--seal);padding:4px 0 4px 14px}
+.box small{display:block;color:#b9ccc8;font-size:13px}
+.box .zh{font-size:clamp(22px,6vw,30px);line-height:2}
+.box .en{font-size:17px}
+.big{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.big button{min-height:52px;padding:0 20px;border-radius:26px;border:0;background:var(--seal);color:#fff;font-weight:800;font-size:17px}
+.big button.alt{background:transparent;border:1.5px solid #6f908b;color:var(--on);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;font-size:14px}
+.opts button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #6f908b;background:transparent;color:var(--on)}
+.opts button[aria-pressed=true]{background:var(--on);color:var(--field);border-color:var(--on)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px 18px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:8px;font-weight:600;font-size:15px;line-height:1.9}
+section{padding:26px 0 4px}
+section h2{font-size:clamp(22px,6vw,30px);margin:0;line-height:1.8;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sec-play{margin-left:auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+.sub{color:var(--mute);margin:2px 0 10px}
+.card{background:var(--card);border-radius:14px;padding:10px 12px 12px 14px;margin:10px 0;transition:background .2s}
+.card.on{background:var(--hl)}
+.card .lab{font-size:13px;font-weight:600;color:var(--seal)}
+.card .zh{font-size:22px;line-height:2.1}
+.card .src{font-size:13px;color:var(--mute)}
+.say{display:flex;gap:8px;margin-top:6px}
+.say button{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--field);color:var(--on);font-size:14px}
+#player{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:var(--on);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;z-index:5}
+#player.show{display:flex}
+#player .now{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#player button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--seal);color:#fff;font-weight:700}
+#warn{display:none;background:var(--seal);color:#fff;padding:10px 14px;border-radius:10px;margin:14px 0}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;line-height:2}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 class="en">Daily Stoic practice</h1>
+  <div class="zh" data-py="měi rì sī duō gě liàn xí">每日斯多葛练习</div>
+  <div class="box" id="today"></div>
+  <div class="box" id="practice"></div>
+  <div class="big">
+    <button id="readToday">▶ Read today to me</button>
+    <button id="readAll" class="alt">▶ Read the whole practice</button>
+  </div>
+  <div class="opts">
+    <span>Read in:</span>
+    <button data-lang="both" aria-pressed="true">Both</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+    <button data-lang="zh" aria-pressed="false">中文</button>
+    <span style="margin-left:8px">Show:</span>
+    <button id="tPy" aria-pressed="true">Pinyin</button>
+    <button id="tEn" aria-pressed="true">English text</button>
+  </div>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+  <div id="warn">This browser can’t read aloud. Open the page in Chrome on your phone.</div>
+  <div id="sections"></div>
+  <p class="note">Sayings are close paraphrases of the passages named on each card; the Chinese and pinyin are my own translations, written for speaking practice. Pinyin shows the tone changes you actually say (一件 yí jiàn, 不是 bú shì). Reading aloud uses your phone’s own voices, so it works offline once the page has loaded.</p>
+</main>
+<div id="player"><div class="now" id="now"></div><button id="stop">■ Stop</button></div>
+<script>
+const D={"S":[{"id":"morning","en":"Morning","enx":"2 minutes","zh":"早上 · 两分钟","py":"zǎo shang liǎng fēn zhōng","sub":"Prepare","items":[{"zh":"想一想今天可能让我烦恼的一件事。","py":"xiǎng yi xiǎng jīn tiān kě néng ràng wǒ fán nǎo de yí jiàn shì","en":"Picture one thing today that may annoy me."},{"zh":"现在就决定我要怎样回应。","py":"xiàn zài jiù jué dìng wǒ yào zěn yàng huí yìng","en":"Decide now how I will respond.","src":"Marcus Aurelius, Meditations 2.1"}]},{"id":"day","en":"During the day","zh":"白天","py":"bái tiān","sub":"Two quick checks","items":[{"lab":"Check 1","zh":"这在我的控制之内吗？","py":"zhè zài wǒ de kòng zhì zhī nèi ma","en":"Is this within my control?"},{"zh":"如果不是，就放下。如果是，就行动。","py":"rú guǒ bú shì jiù fàng xià rú guǒ shì jiù xíng dòng","en":"If not, let it go. If it is, act.","src":"Epictetus, Encheiridion 1"},{"lab":"Check 2","zh":"哪一部分是我自己加上去的？","py":"nǎ yí bù fen shì wǒ zì jǐ jiā shàng qù de","en":"Which part did I add myself?"},{"zh":"把发生的事和我自己编的故事分开。","py":"bǎ fā shēng de shì hé wǒ zì jǐ biān de gù shi fēn kāi","en":"Separate what happened from the story I told myself.","src":"Epictetus, Encheiridion 5; Marcus Aurelius"}]},{"id":"evening","en":"Evening","enx":"5 minutes","zh":"晚上 · 五分钟","py":"wǎn shang wǔ fēn zhōng","sub":"Review","items":[{"lab":"Question 1","zh":"今天我在哪里被别人的看法影响了？","py":"jīn tiān wǒ zài nǎ lǐ bèi bié rén de kàn fǎ yǐng xiǎng le","en":"Where today did someone’s opinion sway me?"},{"lab":"Question 2","zh":"今天什么做得好？","py":"jīn tiān shén me zuò de hǎo","en":"What went well today?"},{"lab":"Question 3","zh":"明天我会怎样做得不同？","py":"míng tiān wǒ huì zěn yàng zuò de bù tóng","en":"What will I do differently tomorrow?","src":"Seneca, On Anger 3.36"}]},{"id":"trading","en":"In trading","zh":"交易中","py":"jiāo yì zhōng","sub":"The clearest place to practise","items":[{"zh":"我能控制仓位、止损和计划。","py":"wǒ néng kòng zhì cāng wèi zhǐ sǔn hé jì huà","en":"I control my position size, my stop and my plan."},{"zh":"我不能控制价格。","py":"wǒ bù néng kòng zhì jià gé","en":"I don’t control the price."},{"zh":"按规则做的亏损交易，仍然是好的决定。","py":"àn guī zé zuò de kuī sǔn jiāo yì réng rán shì hǎo de jué dìng","en":"A losing trade made by the rules is still a good decision."}]},{"id":"sayings","en":"Seven sayings","zh":"七句话","py":"qī jù huà","sub":"From the seven lessons","items":[{"lab":"Seneca · Letter 26","zh":"有些平静来自年龄，有些来自学习。","py":"yǒu xiē píng jìng lái zì nián líng yǒu xiē lái zì xué xí","en":"Some calm comes with age, some comes from learning."},{"lab":"Epictetus","zh":"名声在别人手里，行动在我手里。","py":"míng shēng zài bié rén shǒu lǐ xíng dòng zài wǒ shǒu lǐ","en":"My reputation is in others’ hands; my actions are in mine."},{"lab":"Epictetus · Encheiridion 20","zh":"难听的话属于说话的人。","py":"nán tīng de huà shǔ yú shuō huà de rén","en":"A harsh word belongs to the one who says it."},{"lab":"Epictetus","zh":"只要是对的，看起来奇怪也没关系。","py":"zhǐ yào shì duì de kàn qǐ lái qí guài yě méi guān xi","en":"If it’s right, it doesn’t matter if it looks odd."},{"lab":"Epictetus · Encheiridion 5","zh":"让我烦恼的不是事情本身，而是我对它的看法。","py":"ràng wǒ fán nǎo de bú shì shì qing běn shēn ér shì wǒ duì tā de kàn fǎ","en":"What troubles me is not the thing itself, but my view of it."},{"lab":"Epictetus · Encheiridion 13","zh":"被认为愚蠢，不等于真的愚蠢。","py":"bèi rèn wéi yú chǔn bù děng yú zhēn de yú chǔn","en":"Being thought foolish is not being foolish."},{"lab":"Marcus Aurelius · Meditations 4.3","zh":"我随时可以退回到自己的内心。","py":"wǒ suí shí kě yǐ tuì huí dào zì jǐ de nèi xīn","en":"I can retreat into my own mind at any time."},{"lab":"Remember","zh":"少在乎别人怎么想，不等于少关心别人。","py":"shǎo zài hu bié rén zěn me xiǎng bù děng yú shǎo guān xīn bié rén","en":"Caring less what people think is not caring less about people."}]},{"id":"talk","en":"Talk about it","zh":"聊一聊","py":"liáo yi liáo","sub":"Sentences to say to someone","items":[{"zh":"我在练习斯多葛哲学。","py":"wǒ zài liàn xí sī duō gě zhé xué","en":"I’m practising Stoic philosophy."},{"zh":"它帮助我少在乎别人的看法。","py":"tā bāng zhù wǒ shǎo zài hu bié rén de kàn fǎ","en":"It helps me care less about other people’s opinions."},{"zh":"我每天晚上回顾一天。","py":"wǒ měi tiān wǎn shang huí gù yì tiān","en":"Every evening I look back over the day."},{"zh":"年纪越大，我越不在乎别人怎么想。","py":"nián jì yuè dà wǒ yuè bú zài hu bié rén zěn me xiǎng","en":"The older I get, the less I care what people think."},{"zh":"你觉得呢？","py":"nǐ jué de ne","en":"What do you think?"}]}],"MORE":[{"lab":"Epictetus · Encheiridion 1","zh":"有些事在我们能力之内，有些不在。","py":"yǒu xiē shì zài wǒ men néng lì zhī nèi yǒu xiē bú zài","en":"Some things are within our power, and some are not."},{"lab":"Epictetus · Encheiridion 8","zh":"不要要求事情如你所愿，要接受事情本来的样子。","py":"bú yào yāo qiú shì qing rú nǐ suǒ yuàn yào jiē shòu shì qing běn lái de yàng zi","en":"Don’t demand that things happen as you wish; accept them as they happen."},{"lab":"Epictetus · Encheiridion 33","zh":"多数时候保持沉默，只说必要的话。","py":"duō shù shí hou bǎo chí chén mò zhǐ shuō bì yào de huà","en":"Be silent for the most part, and say only what is necessary."},{"lab":"Epictetus · Encheiridion 46","zh":"不要谈论原则，要按原则去做。","py":"bú yào tán lùn yuán zé yào àn yuán zé qù zuò","en":"Don’t talk about your principles; act on them."},{"lab":"Epictetus · Discourses 3.23","zh":"先想清楚你要做什么样的人，然后去做该做的事。","py":"xiān xiǎng qīng chu nǐ yào zuò shén me yàng de rén rán hòu qù zuò gāi zuò de shì","en":"First decide who you would be, then do what you have to do."},{"lab":"Marcus Aurelius · Meditations 2.1","zh":"今天我会遇到难相处的人，但他们伤害不了我。","py":"jīn tiān wǒ huì yù dào nán xiāng chǔ de rén dàn tā men shāng hài bù liǎo wǒ","en":"Today I will meet difficult people, but none of them can harm me."},{"lab":"Marcus Aurelius · Meditations 5.1","zh":"不想起床时，想想：我起来是为了做人该做的事。","py":"bù xiǎng qǐ chuáng shí xiǎng xiang wǒ qǐ lái shì wèi le zuò rén gāi zuò de shì","en":"When you don’t want to get up, think: I rise to do the work of a human being."},{"lab":"Marcus Aurelius · Meditations 6.6","zh":"最好的报复，是不要变成伤害你的那种人。","py":"zuì hǎo de bào fù shì bú yào biàn chéng shāng hài nǐ de nà zhǒng rén","en":"The best revenge is not to become like the one who wronged you."},{"lab":"Marcus Aurelius · Meditations 4.49","zh":"像海边的岩石，任凭海浪拍打，依然站立。","py":"xiàng hǎi biān de yán shí rèn píng hǎi làng pāi dǎ yī rán zhàn lì","en":"Be like the rock the waves keep breaking on: it stands firm."},{"lab":"Marcus Aurelius · Meditations 7.69","zh":"把每一天当作最后一天来过，不慌张，也不麻木。","py":"bǎ měi yì tiān dàng zuò zuì hòu yì tiān lái guò bù huāng zhāng yě bù má mù","en":"Live each day as if it were the last, without panic and without numbness."},{"lab":"Marcus Aurelius · Meditations 8.47","zh":"让你痛苦的不是外物，而是你的判断；而判断你随时可以改变。","py":"ràng nǐ tòng kǔ de bú shì wài wù ér shì nǐ de pàn duàn ér pàn duàn nǐ suí shí kě yǐ gǎi biàn","en":"It is not the outside thing that pains you but your judgement of it, and you can change that judgement now."},{"lab":"Marcus Aurelius · Meditations 10.16","zh":"别再讨论好人该是什么样，去做一个好人。","py":"bié zài tǎo lùn hǎo rén gāi shì shén me yàng qù zuò yí gè hǎo rén","en":"Stop arguing about what a good man should be. Be one."},{"lab":"Marcus Aurelius · Meditations 2.14","zh":"你能失去的，只有现在这一刻。","py":"nǐ néng shī qù de zhǐ yǒu xiàn zài zhè yí kè","en":"The only thing you can lose is the present moment."},{"lab":"Marcus Aurelius · Meditations 4.17","zh":"不要像能活一万年那样生活。","py":"bú yào xiàng néng huó yí wàn nián nà yàng shēng huó","en":"Don’t live as if you had ten thousand years."},{"lab":"Marcus Aurelius · Meditations 12.4","zh":"我们爱自己胜过爱别人，却更在乎别人的看法。","py":"wǒ men ài zì jǐ shèng guò ài bié rén què gèng zài hu bié rén de kàn fǎ","en":"We love ourselves more than others, yet care more about their opinion than our own."},{"lab":"Marcus Aurelius · Meditations 5.16","zh":"心灵会染上思想的颜色。","py":"xīn líng huì rǎn shàng sī xiǎng de yán sè","en":"The soul takes on the colour of its thoughts."},{"lab":"Marcus Aurelius · Meditations 7.8","zh":"不要为未来担心，到时你会用同样的理性面对它。","py":"bú yào wèi wèi lái dān xīn dào shí nǐ huì yòng tóng yàng de lǐ xìng miàn duì tā","en":"Don’t let the future worry you; you will meet it with the same reason you use now."},{"lab":"Seneca · Letter 1","zh":"抓住每一个小时。","py":"zhuā zhù měi yí gè xiǎo shí","en":"Hold every hour in your grasp."},{"lab":"Seneca · Letter 13","zh":"我们在想象中受的苦，比现实中多。","py":"wǒ men zài xiǎng xiàng zhōng shòu de kǔ bǐ xiàn shí zhōng duō","en":"We suffer more often in imagination than in reality."},{"lab":"Seneca · Letter 2","zh":"穷的不是拥有太少的人，而是想要更多的人。","py":"qióng de bú shì yōng yǒu tài shǎo de rén ér shì xiǎng yào gèng duō de rén","en":"The poor man is not the one who has too little, but the one who craves more."},{"lab":"Seneca · On the Shortness of Life 1","zh":"只要懂得使用，生命就够长。","py":"zhǐ yào dǒng de shǐ yòng shēng mìng jiù gòu cháng","en":"Life is long enough if you know how to use it."},{"lab":"Seneca · Letter 12","zh":"珍惜晚年；懂得享受，它就充满乐趣。","py":"zhēn xī wǎn nián dǒng de xiǎng shòu tā jiù chōng mǎn lè qù","en":"Cherish old age; it is full of pleasure if you know how to use it."},{"lab":"Seneca · Letter 28","zh":"你需要换的是心境，不是地方。","py":"nǐ xū yào huàn de shì xīn jìng bú shì dì fang","en":"You need a change of mind, not a change of place."}],"WEEK":[{"d":"Sunday","m":{"zh":"今天少说一句话。","py":"jīn tiān shǎo shuō yí jù huà","en":"Say one sentence less today."},"e":{"zh":"我说了什么不必要的话？","py":"wǒ shuō le shén me bú bì yào de huà","en":"What did I say that wasn’t needed?"}},{"d":"Monday","m":{"zh":"今天注意一次我想得到别人认可的时候。","py":"jīn tiān zhù yì yí cì wǒ xiǎng dé dào bié rén rèn kě de shí hou","en":"Notice one moment today when I want someone’s approval."},"e":{"zh":"我那时真正想要什么？","py":"wǒ nà shí zhēn zhèng xiǎng yào shén me","en":"What did I really want in that moment?"}},{"d":"Tuesday","m":{"zh":"今天遇到不顺时，先停三秒。","py":"jīn tiān yù dào bú shùn shí xiān tíng sān miǎo","en":"When something goes wrong today, pause three seconds first."},"e":{"zh":"我停下来了吗？","py":"wǒ tíng xià lái le ma","en":"Did I pause?"}},{"d":"Wednesday","m":{"zh":"今天为一件小事感恩。","py":"jīn tiān wèi yí jiàn xiǎo shì gǎn ēn","en":"Be grateful for one small thing today."},"e":{"zh":"今天我感谢了什么？","py":"jīn tiān wǒ gǎn xiè le shén me","en":"What was I grateful for today?"}},{"d":"Thursday","m":{"zh":"今天交易只看计划，不看盈亏。","py":"jīn tiān jiāo yì zhǐ kàn jì huà bú kàn yíng kuī","en":"In trading today, judge the plan, not the profit or loss."},"e":{"zh":"我按计划做了吗？","py":"wǒ àn jì huà zuò le ma","en":"Did I follow the plan?"}},{"d":"Friday","m":{"zh":"今天想一想：一年后这件事还重要吗？","py":"jīn tiān xiǎng yi xiǎng yì nián hòu zhè jiàn shì hái zhòng yào ma","en":"Ask today: will this still matter in a year?"},"e":{"zh":"我今天为小事烦恼了吗？","py":"wǒ jīn tiān wèi xiǎo shì fán nǎo le ma","en":"Did small things trouble me today?"}},{"d":"Saturday","m":{"zh":"今天好好享受当下这一刻。","py":"jīn tiān hǎo hǎo xiǎng shòu dāng xià zhè yí kè","en":"Enjoy the present moment today."},"e":{"zh":"今天哪一刻让我最平静？","py":"jīn tiān nǎ yí kè ràng wǒ zuì píng jìng","en":"Which moment today was the calmest?"}}]};
+{
+const {S,MORE,WEEK}=D;
+const ALL=S.slice();ALL.splice(5,0,{id:"library",en:"Sayings library",zh:"语录",py:"yǔ lù",sub:"A different line comes up each day",items:MORE});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const han=/\p{Script=Han}/u;
+const rb=(zh,py)=>{const p=py.trim().split(/\s+/);let i=0;return [...zh].map(c=>han.test(c)?`<ruby>${esc(c)}<rt>${esc(p[i++]||'')}</rt></ruby>`:esc(c)).join('')};
+document.querySelectorAll('[data-py]').forEach(e=>{e.innerHTML=rb(e.textContent,e.dataset.py)});
+let cards=[];
+document.getElementById('nav').innerHTML=ALL.map(s=>`<a href="#${s.id}">${esc(s.en)} <span class="zh">${esc(s.zh.split(' · ')[0])}</span></a>`).join('');
+document.getElementById('sections').innerHTML=ALL.map(s=>`<section id="${s.id}"><h2><span class="en">${esc(s.en)}</span> <span class="zh">${rb(s.zh,s.py)}</span><button class="sec-play" data-sec="${s.id}">▶ Read</button></h2><p class="sub">${esc(s.sub)}${s.enx?' · '+esc(s.enx):''}</p>${s.items.map(it=>{cards.push(it);const i=cards.length-1;return `<div class="card" id="c${i}">${it.lab?`<div class="lab">${esc(it.lab)}</div>`:''}<div class="zh">${rb(it.zh,it.py)}</div><div class="en">${esc(it.en)}</div>${it.src?`<div class="src">${esc(it.src)}</div>`:''}<div class="say"><button data-c="${i}" data-l="en">🔊 English</button><button data-c="${i}" data-l="zh">🔊 中文</button></div></div>`}).join('')}</section>`).join('');
+
+/* today */
+const pool=S.find(s=>s.id==='sayings').items.concat(MORE);
+const d=new Date(),dn=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const t=pool[((dn*7)%pool.length+pool.length)%pool.length];
+const w=WEEK[d.getDay()];
+const ds=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('today').innerHTML=`<small>${esc(ds)} · Today’s line${t.lab?' · '+esc(t.lab):''}</small><div class="zh">${rb(t.zh,t.py)}</div><div class="en">${esc(t.en)}</div>`;
+document.getElementById('practice').innerHTML=`<small>Today’s practice</small><div class="zh">${rb(w.m.zh,w.m.py)}</div><div class="en">${esc(w.m.en)}</div><small style="margin-top:6px">Tonight’s question</small><div class="zh">${rb(w.e.zh,w.e.py)}</div><div class="en">${esc(w.e.en)}</div>`;
+
+/* speech */
+const ss=window.speechSynthesis;let mode=(()=>{try{return localStorage.getItem('stoic-lang')}catch(e){return null}})()||'both',queue=[],busy=false;
+let vEN=null,vZH=null;
+function pickVoices(){if(!ss)return;const v=ss.getVoices();vZH=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;vEN=v.find(x=>/en[-_](GB|SG|AU)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(ss){pickVoices();ss.onvoiceschanged=pickVoices}
+const P=document.getElementById('player'),NOW=document.getElementById('now');
+function lines(it,label){const o=[];if(label)o.push({l:'en',x:label});if(mode!=='zh')o.push({l:'en',x:it.en,c:it._c});if(mode!=='en')o.push({l:'zh',x:it.zh,c:it._c});return o}
+function mark(c){document.querySelectorAll('.card.on').forEach(e=>e.classList.remove('on'));if(c!=null){const e=document.getElementById('c'+c);if(e){e.classList.add('on');e.scrollIntoView({block:'center',behavior:'smooth'})}}}
+function next(){
+  if(!queue.length){busy=false;P.classList.remove('show');mark(null);return}
+  const q=queue.shift();busy=true;P.classList.add('show');NOW.textContent=q.x;mark(q.c);
+  const u=new SpeechSynthesisUtterance(q.x);
+  if(q.l==='zh'){u.lang='zh-CN';u.rate=0.8;if(vZH)u.voice=vZH}else{u.lang=vEN?vEN.lang:'en-GB';u.rate=0.95;if(vEN)u.voice=vEN}
+  u.onend=()=>setTimeout(next,q.l==='zh'?450:250);u.onerror=()=>setTimeout(next,100);
+  ss.speak(u);
+}
+function play(list){if(!ss){document.getElementById('warn').style.display='block';return}ss.cancel();queue=list;busy=false;next()}
+function stop(){queue=[];if(ss)ss.cancel();busy=false;P.classList.remove('show');mark(null)}
+cards.forEach((c,i)=>c._c=i);
+document.getElementById('stop').onclick=stop;
+document.getElementById('readToday').onclick=()=>play([{l:'en',x:'Today, '+ds+'.'},{l:'en',x:"Today's line."},...lines({en:t.en,zh:t.zh}),{l:'en',x:"Today's practice."},...lines(w.m),{l:'en',x:"Tonight's question."},...lines(w.e)]);
+document.getElementById('readAll').onclick=()=>play(['morning','day','evening','trading'].flatMap(id=>{const s=S.find(x=>x.id===id);return [{l:'en',x:s.en+'.'},...s.items.flatMap(it=>lines(it,it.lab))]}));
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(b){const it=cards[+b.dataset.c];play([{l:b.dataset.l,x:b.dataset.l==='zh'?it.zh:it.en,c:it._c}]);return}
+  const s=e.target.closest('[data-sec]');if(s){const sec=ALL.find(x=>x.id===s.dataset.sec);play([{l:'en',x:sec.en+'.'},...sec.items.flatMap(it=>lines(it,it.lab))])}
+});
+const lb=[...document.querySelectorAll('[data-lang]')];
+const setMode=m=>{mode=m;lb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('stoic-lang',m)}catch(e){}};
+lb.forEach(b=>b.onclick=()=>setMode(b.dataset.lang));setMode(mode);
+function tog(id,cls,key){const b=document.getElementById(id);const set=on=>{document.body.classList.toggle(cls,!on);b.setAttribute('aria-pressed',on)};let v=null;try{v=localStorage.getItem(key)}catch(e){}set(v!=='off');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(on);try{localStorage.setItem(key,on?'on':'off')}catch(e){}}}
+tog('tPy','nopy','stoic-py');tog('tEn','noen','stoic-en');
+}
+</script>
+</body>
+</html>
