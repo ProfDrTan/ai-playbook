@@ -1474,7 +1474,7 @@ const JOURNAL=[
   cost:null,cur:"CNY",
   what:"Wait at 大良钟楼 20:18 → 20:27 (9 min). Foshan Line 3 + walk to Line 7 at 北滘公园 Běijiào Gōngyuán: 20:27 → 20:48 (21 min). Line 7 to 广州南站 Guǎngzhōu Nán zhàn and HSR trial run (D exit → 进站乘车 jìnzhàn chéngchē railway entrance and back): 20:48 → 21:29. Line 2 to 公园前: 21:29 → 22:01 (32 min; 33 min this morning).",
   unique:"Trial run for tomorrow's G6507 (13:20): from the metro take 出口D chūkǒu D (exit D, red D pillar), follow 进站乘车 Railway Entrance straight ahead past the arrivals boards and MOLLY TEA to the ID and security gates; the 检票口 jiǎnpiàokǒu (ticket gate) appears on the 发车信息 fāchē xìnxī departure board on the day. Don't use the arrivals board: its 出站口 column means exit.",
-  note:"Plan for 17 Dec: leave the hotel ~11:30 (Line 2 measured at 32–33 min). Pinned at 公园前 Gōngyuánqián."}
+  note:"Plan for 17 Dec: leave the hotel ~11:30 (Line 2 measured at 32–33 min). Pinned at 公园前 Gōngyuánqián."},
  {d:"2026-12-17",t:"12:32",type:"Food",name:"真功夫 Zhēn Gōngfu (广州南站8店 Guǎngzhōu Nánzhàn 8 diàn, Guangzhou South station 3F)",zh:"真功夫",p:[22.988814,113.269415],
   cost:33,cur:"CNY",
   what:"酸汤臊子面 suāntāng sàozi miàn (sour-soup minced-pork noodles), 1 bowl, dine-in 堂食 tángshí, order #5030.",
@@ -1500,6 +1500,11 @@ const JOURNAL=[
   what:"Bought fresh fruit (bananas 香蕉 xiāngjiāo, strawberries 草莓 cǎoméi, oranges 橙子 chéngzi were on the list). Prof's verdict: reasonable prices.",
   unique:"Open 24 hours (24小时营业 èrshísì xiǎoshí yíngyè), in the old Gangxia urban village right in the middle of the Futian CBD. Fruit sold per 斤 jīn (500 g) from street-front stalls, plus a grocery side.",
   note:"Address from the map listing: 94 东二坊 Dōng Èr Fāng, Gangxia Village 岗厦村, Futian. Reached from 岗厦北 Gǎngxiàběi metro (exits 10–11, City Hub South side). Shop-front photo 20:22. Amount paid to add."},
+ {d:"2026-12-19",t:"≈13:20",type:"Transport",name:"Hong Kong MTR 上水 Shàngshuǐ (Sheung Shui) → 黄大仙 Huáng Dàxiān (Wong Tai Sin)",zh:"黄大仙站",p:[22.341661,114.193889],
+  cost:null,cur:"HKD",
+  what:"Into Hong Kong over the land border instead of the HSR in the plan, then MTR from Sheung Shui to Wong Tai Sin, route drawn by Prof on the MTR Next Train app map. East Rail Line 东铁线 Dōngtiě Xiàn south through 粉岭 Fěnlǐng, 大埔墟 Dàbù Xū, 沙田 Shātián and 大围 Dàwéi, then across to 乐富 Lèfù → 黄大仙 Huáng Dàxiān.",
+  unique:"Wong Tai Sin station sits beside Wong Tai Sin Temple 黄大仙祠 Huáng Dàxiān Cí. Hong Kong signs use traditional characters: 樂富 = 乐富, 黃 = 黄, 龍 = 龙, 圍 = 围.",
+  note:"Pin is the station (approximate). Interchange not confirmed: usually 九龙塘 Jiǔlóngtáng (Kowloon Tong) onto the Kwun Tong Line 观塘线, 2 stops; the drawn line also passes 大围 Dàwéi (Tuen Ma Line). Octopus fare to add."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
