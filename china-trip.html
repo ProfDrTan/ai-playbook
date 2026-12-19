@@ -1506,7 +1506,12 @@ const JOURNAL=[
   unique:"Wong Tai Sin station sits beside Wong Tai Sin Temple 黄大仙祠 Huáng Dàxiān Cí. Hong Kong signs use traditional characters: 樂富 = 乐富, 黃 = 黄, 龍 = 龙, 圍 = 围.",
   note:"Pin is the station (approximate). Interchange not confirmed: usually 九龙塘 Jiǔlóngtáng (Kowloon Tong) onto the Kwun Tong Line 观塘线, 2 stops; the drawn line also passes 大围 Dàwéi (Tuen Ma Line). Octopus fare to add."},,
  {"d": "2026-12-19", "t": "12:41", "type": "Transport", "name": "Futian Checkpoint 福田口岸 · China exit hall (special channel lane)", "zh": "福田口岸", "p": [22.5154714, 114.0685121], "note": "Left China here before the Lok Ma Chau crossing."},
- {"d": "2026-12-19", "t": "14:38", "type": "Food", "name": "醉和 Together Restaurant, Temple Mall Da Pai Dong 黄大仙大排档 · 扬州炒饭 Yángzhōu chǎofàn (Yangzhou fried rice), afternoon tea set", "zh": "醉和", "p": [22.3428, 114.1935], "cost": 52, "cur": "HKD", "note": "Coordinates approximate. Afternoon tea set served 2:30–5:30pm."}
+ {"d": "2026-12-19", "t": "14:38", "type": "Food", "name": "醉和 Together Restaurant, Temple Mall Da Pai Dong 黄大仙大排档 · 扬州炒饭 Yángzhōu chǎofàn (Yangzhou fried rice), afternoon tea set", "zh": "醉和", "p": [22.3428, 114.1935], "cost": 52, "cur": "HKD", "note": "Coordinates approximate. Afternoon tea set served 2:30–5:30pm."},
+ {d:"2026-12-19",t:"17:29",type:"Food",name:"棋子烧鹅餐室 Qízǐ Shāo'é Cānshì (Kei Tsz Roast Goose), 34 旺角道 Wàngjiǎo Dào (Mong Kok Road), G/F",zh:"棋子烧鹅",p:[22.31965,114.16955],
+  cost:96,cur:"HKD",
+  what:"Kei Tsz roast goose five-treasure rice 棋子烧鹅五宝饭 wǔbǎo fàn HK$76: roast goose 烧鹅 shāo'é, char siu 叉烧 chāshāo, poached chicken, red roast sausage slices and a salted egg 咸蛋 xiándàn on rice, plus blanched greens 油菜 yóucài HK$20. Total HK$96.",
+  unique:"Hong Kong roast-meat shop (烧味 shāowèi). The placemat pushes its roast goose leg rice 双烧鹅髀饭 shuāng shāo'é bǐ fàn; 髀 bǐ is Cantonese for thigh.",
+  note:"Receipt 008426, 19 Dec 17:29:14 (marked 更改 gēnggǎi, amended order), table 3, 1 person. Pin approximate (34 Mong Kok Rd, near Mong Kok MTR). Payment method not on the receipt."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
