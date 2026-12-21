@@ -1549,6 +1549,10 @@ const JOURNAL=[
   cost:null,cur:"CNY",
   what:"Got both boarding passes at 09:24 and tickets sorted. Ready for the 11:25 flight AK127 to KL, then AK6044 to Johor Bahru.",
   note:"Pin is the airport, approximate."},
+ {d:"2026-12-21",t:"09:36",type:"Food",name:"余百年 Yu Baak Nin, Shenzhen T3 departure hall (brunch before boarding)",zh:"余百年",p:[22.6393,113.8107],
+  cost:99,cur:"CNY",
+  what:"Roast goose 3-treasure rice 金牌烧鹅三宝饭 CNY 74 (salted egg, half-fat char siu, salt-baked chicken) and blanched garlic choy sum CNY 25. Ordered 08:33, paid 09:36 at the till. Receipt total CNY 99.",
+  note:"Receipt also shows a +16 line for cordyceps chicken soup 虫草花老鸡汤 that the total does not seem to include; check before logging it. Payment method not confirmed (receipt says 汇来米 前台码). Pin is the airport, approximate."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
