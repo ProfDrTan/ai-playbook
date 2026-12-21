@@ -1541,6 +1541,10 @@ const JOURNAL=[
   cost:null,cur:"CNY",
   what:"Left the Shenzhen hotel at 08:15 for the airport. Flight AK127 Shenzhen → KL departs 11:25.",
   note:"Journey start time as told by Prof on 21 Dec. Pin is the airport, approximate."},
+ {d:"2026-12-21",t:"08:59",type:"Transport",name:"Shenzhen Bao'an Airport, Terminal 3 (arrived)",zh:"机场T3",p:[22.6393,113.8107],
+  cost:null,cur:"CNY",
+  what:"Got off at Terminal 3 about 08:59 after a 44-minute ride from the hotel (left 08:15). Flight AK127 departs 11:25.",
+  note:"Time from the container clock, so approximate. Pin is the airport, approximate."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
