@@ -1553,6 +1553,16 @@ const JOURNAL=[
   cost:99,cur:"CNY",
   what:"Roast goose 3-treasure rice 金牌烧鹅三宝饭 CNY 74 (salted egg, half-fat char siu, salt-baked chicken) and blanched garlic choy sum CNY 25. Ordered 08:33, paid 09:36 at the till. Receipt total CNY 99.",
   note:"Receipt also shows a +16 line for cordyceps chicken soup 虫草花老鸡汤 that the total does not seem to include; check before logging it. Payment method not confirmed (receipt says 汇来米 前台码). Pin is the airport, approximate."},
+ {d:"2026-12-21",t:"~15:35",type:"Transport",name:"AK127 landed at klia2, gate P9 (international pier)",zh:"",p:[2.7456,101.6865],
+  cost:null,cur:"MYR",
+  what:"Shenzhen T3 → Kuala Lumpur klia2 on AirAsia AK127, seat 15E. Arrived at gate P9.",
+  unique:"P9 is at the far international end of klia2; the Johor Bahru connection left from K2 on the domestic pier, diagonally opposite.",
+  note:"Arrival gate from Prof's message 16:22. Pin approximate (klia2)."},
+ {d:"2026-12-21",t:"~15:40–16:22",type:"Transport",name:"⏱ Tight connection P9 → K2, onto AK6044 to Johor Bahru",zh:"",p:[2.7456,101.6865],
+  cost:null,cur:"MYR",
+  what:"Boarding passes were marked CONNECTING FLIGHT. Walked from P9 through immigration to the domestic pier and gate K2. Made it: strapped in on AK6044 (seat 15E) by 16:22, ready for take-off.",
+  unique:"Lesson: on AirAsia passes the TIME field is the boarding time (AK127 said 10:45 for an 11:25 flight; AK6044 said 16:05), and the gate closes 20 min before departure. An international → domestic connection at klia2 needs immigration plus a long walk, so allow a lot more than 30–40 minutes next time.",
+  note:"Logged from Prof's message at 16:22 (Malaysia time)."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
