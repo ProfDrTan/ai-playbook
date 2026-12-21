@@ -1563,6 +1563,14 @@ const JOURNAL=[
   what:"Boarding passes were marked CONNECTING FLIGHT. Walked from P9 through immigration to the domestic pier and gate K2. Made it: strapped in on AK6044 (seat 15E) by 16:22, ready for take-off.",
   unique:"Lesson: on AirAsia passes the TIME field is the boarding time (AK127 said 10:45 for an 11:25 flight; AK6044 said 16:05), and the gate closes 20 min before departure. An international → domestic connection at klia2 needs immigration plus a long walk, so allow a lot more than 30–40 minutes next time.",
   note:"Logged from Prof's message at 16:22 (Malaysia time)."},
+ {d:"2026-12-21",t:"20:18",type:"Food",name:"Sham Bistro Nasi Kandar, Masai, Johor Bahru (dinner)",zh:"",p:[1.49,103.89],
+  cost:26.1,cur:"MYR",
+  what:"Dinner at Sham Bistro Nasi Kandar, table 28: teh halia, ayam tandoori, nasi goreng kampung, thosai biasa. Total RM 24.60 plus SST 6% RM 1.48 and rounding RM 0.02 = RM 26.10, paid cash at 20:18.",
+  note:"Pin is Masai, Johor Bahru, approximate. Receipt is from the restaurant, so the figures are exact."},
+ {d:"2026-12-21",t:"21:14",type:"Shopping",name:"99 Speed Mart, Taman Cahaya Puteri, Masai, Johor Bahru (groceries)",zh:"",p:[1.49,103.89],
+  cost:3.5,cur:"MYR",
+  what:"One Happy Egg Telur Dinosaur Gred A item at RM 3.49. Total RM 3.50 incl. rounding RM 0.01, paid cash at 21:14.",
+  note:"Pin is Masai, Johor Bahru, approximate."},
 ];
 function jHTML(){const by={};JOURNAL.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
  const tot={};JOURNAL.forEach(e=>{if(e.cost!=null)tot[e.cur]=(tot[e.cur]||0)+e.cost});
