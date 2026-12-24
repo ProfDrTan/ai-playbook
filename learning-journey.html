@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Learning Journey | The AI Playbook</title>
+<style>
+:root{--bg:#0B2E4A;--panel:#123C5E;--line:#3E6683;--cyan:#8FC7DE;--paper:#EAF3F8;--amber:#E8A63C;--coral:#F09A84;--green:#7FD09C;--text:#D6E8F2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 130px}
+a{color:var(--cyan)}
+h1,h2,h3{color:var(--paper);line-height:1.25;text-wrap:balance}
+h1{font-size:30px;margin:14px 0 6px}
+h2{font-size:25px;margin:38px 0 8px}
+h3{font-size:20px;margin:34px 0 10px}
+p{margin:0 0 14px}
+.date{color:var(--amber);font-weight:600;margin-bottom:4px}
+ol,ul{padding-left:26px;margin:0 0 16px}
+li{margin-bottom:12px}
+li::marker{color:var(--amber);font-weight:700}
+.why{color:var(--cyan)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.box>:last-child{margin-bottom:0}
+.path{display:block;background:#07202F;color:var(--paper);border-radius:8px;padding:12px 14px;margin:0 0 14px;font:15px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+b,strong{color:var(--paper)}
+figure{margin:18px 0}
+figure img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:15px;color:var(--cyan);margin-top:8px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.jump a{border:1px solid var(--line);border-radius:20px;padding:8px 14px;text-decoration:none;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#07202F;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;align-items:center}
+.bar button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--paper);cursor:pointer}
+.bar #play{background:var(--amber);color:#0B2E4A;border-color:var(--amber)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.on{background:rgba(143,199,222,.12);border-radius:6px}
+.w.hi{background:var(--amber);color:#0B2E4A;border-radius:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="m">
+<a href="index.html">← The AI Playbook</a>
+<h1 class="r">My Learning Journey</h1>
+<p class="r">Things that did not work the way the instructions said, and what finally did.</p>
+
+<article id="whatsapp">
+<div class="date r">25 December 2026</div>
+<h2 class="r">Moving WhatsApp to a new Android phone when the backup says “No backup”</h2>
+<p class="r">I moved WhatsApp from my Samsung to my Honor. I had backed up first, as instructed, but the Honor found nothing in Google. The chats were still safe in a file on the Samsung. Copying that one file across by USB stick brought them all back.</p>
+
+<div class="box">
+<p class="r"><strong>Next time, try these in order:</strong></p>
+<ol>
+<li class="r"><strong>Phone to phone transfer.</strong> No Google backup needed.</li>
+<li class="r"><strong>Google backup.</strong> Check that it really finished before leaving the old phone.</li>
+<li class="r"><strong>Copy the file by hand.</strong> This is what rescued me.</li>
+</ol>
+<p class="r">Always start with the normal WhatsApp, never WhatsApp Business. Change to Business only after the chats are back.</p>
+</div>
+
+<nav class="jump" aria-label="Jump to"><a href="#m1">1. Transfer</a><a href="#m2">2. Google</a><a href="#m3">3. Copy by hand</a><a href="#wrong">What went wrong</a><a href="#biz">Going Business</a></nav>
+
+<h3 class="r" id="m1">Method 1: Phone to phone transfer</h3>
+<p class="r">I did not try this one, but it is WhatsApp’s own method and it moves photos and videos as well. The old phone must still be logged in, so do this before registering your number on the new phone.</p>
+<ol>
+<li class="r">On the old phone, open WhatsApp, then Settings, Chats, Transfer chats, Start.</li>
+<li class="r">On the new phone, install the normal WhatsApp and verify the same number.</li>
+<li class="r">At “Restore or transfer chats”, tap “Transfer from old phone”.</li>
+<li class="r">Scan the QR code on the new phone with the old phone, and keep both phones close until it finishes.</li>
+</ol>
+<p><a class="r" href="https://faq.whatsapp.com/209942271778103/?cms_platform=android">WhatsApp’s official transfer guide</a></p>
+
+<h3 class="r" id="m2">Method 2: Google backup</h3>
+<ol>
+<li class="r">On the old phone, open WhatsApp, then Settings, Chats, Chat backup.</li>
+<li class="r">Read which Google account is shown. <span class="why">Why: the new phone must look in that same account.</span></li>
+<li class="r">Tap Back up and wait. Confirm that the Google backup, not only the local one, shows today’s time. <span class="why">Why: a local backup can succeed even when the Google one never arrives.</span></li>
+<li class="r">On the new phone, install the normal WhatsApp, verify your number, tap “Restore from backup”, and choose that account.</li>
+</ol>
+<figure><img src="assets/img/whatsapp-no-backup.jpg" alt="Choose an account screen on the Honor, with No backup shown under the Google account" loading="lazy"><figcaption class="r">The dead end. If every account says “No backup”, stop here and go to Method 3.</figcaption></figure>
+
+<h3 class="r" id="m3">Method 3: Copy the backup file by hand</h3>
+<p class="r">WhatsApp also keeps a backup file inside the old phone. The new phone can restore from it, if the file is in exactly the right folder before WhatsApp is installed.</p>
+<p class="r"><strong>You need:</strong> a USB stick that fits both phones, with enough free space. My file was about 232 megabytes.</p>
+
+<p class="r"><strong>Part A. On the old phone</strong></p>
+<ol>
+<li class="r">Open My Files, then Internal storage, and follow this path:</li>
+</ol>
+<code class="path r">Android / media / com.whatsapp / WhatsApp / Databases</code>
+<ol start="2">
+<li class="r">Find the file below and check that its date is today. Mine was 24 December, 23:29. <span class="why">Why: the date tells you how recent your restored chats will be.</span></li>
+</ol>
+<code class="path r">msgstore.db.crypt14</code>
+<ol start="3">
+<li class="r">Plug in the USB stick. Press and hold the file, tap Copy, open the stick, and tap “Copy here”. <span class="why">Pitfall: copying the whole folder ran out of space on my stick. This one file is enough for the chats.</span></li>
+<li class="r">Wait for the copy to finish, then remove the stick. Copy the file, never move it, so the original stays on the old phone.</li>
+</ol>
+
+<p class="r"><strong>Part B. On the new phone</strong></p>
+<ol start="5">
+<li class="r">Uninstall WhatsApp if it is already there. <span class="why">Why: it looks for a backup only while it is being set up.</span></li>
+<li class="r">Plug in the stick, open Files, press and hold the backup file, and tap Copy.</li>
+<li class="r">Go to Phone, then Android, then media. If there is no WhatsApp folder, make these three folders, one inside the other, with exactly these names:</li>
+</ol>
+<code class="path r">com.whatsapp<br>└ WhatsApp<br>&nbsp;&nbsp;└ Databases</code>
+<figure><img src="assets/img/whatsapp-copy-to.jpg" alt="Copy to screen on the Honor, in Phone, Android, media, with the new folder icon and tick at the top right" loading="lazy"><figcaption class="r">My Honor, before the folders existed. The folder icon at the top right makes a new folder. The tick pastes the file.</figcaption></figure>
+<ol start="8">
+<li class="r">Open Databases and tap the tick to paste the file. <span class="why">Pitfall: the capital letters and the final S matter.</span></li>
+<li class="r">Install the normal WhatsApp from the Play Store.</li>
+<li class="r">Enter the same phone number and the verification code.</li>
+<li class="r">Allow access to contacts and to photos and media. <span class="why">Why: without it, WhatsApp may not see the file.</span></li>
+<li class="r">Tap “Restore from backup”. It should show the file’s size, then count up to 100 percent.</li>
+<li class="r">When it offers Google storage backup, turn it on and note which account you chose.</li>
+</ol>
+<div class="box"><p class="r"><strong>What comes across:</strong> the chats. Old photos and videos stay on the old phone, because they are in a separate Media folder. That suited me, as I want the Honor kept light.</p></div>
+
+<h3 class="r" id="wrong">What went wrong, and the lesson</h3>
+<ul>
+<li class="r"><strong>I installed WhatsApp Business first.</strong> It showed old broadcast lists instead of my chats. Lesson: restore into the normal WhatsApp first.</li>
+<li class="r"><strong>Two Google accounts both said “No backup”.</strong> I never found out why. Lesson: check that the Google backup finished while the old phone is still working.</li>
+<li class="r"><strong>The code went to the old phone, which was already logged out.</strong> Lesson: tap “Didn’t receive code” and choose another way. Do not log back in on the old phone, because that pulls the number back.</li>
+<li class="r"><strong>“No backup” did not mean the chats were lost.</strong> Lesson: look for the local file before giving up, and never wipe the old phone until the chats are on the new one.</li>
+</ul>
+
+<h3 class="r" id="biz">Still to do: changing to WhatsApp Business</h3>
+<p class="r">I have not done this yet. WhatsApp Business is a separate app, not a switch inside the normal one, and a number can be active in only one of them at a time.</p>
+<ol>
+<li class="r">Make a fresh backup in the normal WhatsApp, and confirm that it finished.</li>
+<li class="r">Keep the normal WhatsApp installed. Install WhatsApp Business on the same phone.</li>
+<li class="r">Use the same number, and accept the offer to move the existing chats. If no such offer appears, stop before going further.</li>
+</ol>
+<p><a class="r" href="https://faq.whatsapp.com/3059780464322392/?cms_platform=android">WhatsApp’s official guide to moving to Business</a></p>
+</article>
+</main>
+<div class="bar"><button id="play">▶ Read to the end</button><button id="stop">Stop</button></div>
+<script>
+// Read aloud: highlights each word, runs to the end. Tap any paragraph to start from there.
+const els=[...document.querySelectorAll('.r')];
+els.forEach(el=>{
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
+  while(tw.nextNode())ns.push(tw.currentNode);
+  ns.forEach(n=>{
+    const f=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t=>{
+      if(!t)return;
+      if(/^\s+$/.test(t)){f.append(t);return}
+      const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s);
+    });
+    n.replaceWith(f);
+  });
+});
+const S=window.speechSynthesis,play=document.getElementById('play');
+let idx=0,state='idle',tok=0,timer=null,keep=null;
+function clearHi(){document.querySelectorAll('.hi').forEach(x=>x.classList.remove('hi'))}
+function clean(){clearInterval(timer);clearHi();document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
+function voice(){const v=S.getVoices();return v.find(x=>/^en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+function speak(){
+  clean();
+  if(idx>=els.length){halt();return}
+  const my=++tok,el=els[idx],ws=[...el.querySelectorAll('.w')],starts=[];
+  let txt='';ws.forEach(w=>{starts.push(txt.length);txt+=w.textContent+' '});
+  el.classList.add('on');el.scrollIntoView({block:'center'});
+  const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';const v=voice();if(v)u.voice=v;
+  keep=u;let real=false;
+  const mark=k=>{clearHi();if(ws[k])ws[k].classList.add('hi')};
+  u.onboundary=e=>{if(my!==tok||(e.name&&e.name!=='word'))return;real=true;clearInterval(timer);
+    let k=0;while(k+1<starts.length&&starts[k+1]<=e.charIndex)k++;mark(k)};
+  // Some Android voices send no word events, so estimate the position instead.
+  u.onstart=()=>{if(my!==tok)return;let ms=0;mark(0);timer=setInterval(()=>{if(real||my!==tok||state!=='playing')return;
+    ms+=100;const c=ms/1000*14;let k=0;while(k+1<starts.length&&starts[k+1]<=c)k++;mark(k)},100)};
+  u.onend=()=>{if(my===tok){idx++;speak()}};
+  u.onerror=()=>{if(my===tok)halt()};
+  S.speak(u);
+}
+function start(i){tok++;S.cancel();idx=i;state='playing';play.textContent='Pause';speak()}
+function halt(){tok++;S.cancel();clean();state='idle';idx=0;play.textContent='▶ Read to the end'}
+play.onclick=()=>{
+  if(state==='idle')start(0);
+  else if(state==='playing'){tok++;S.cancel();clearInterval(timer);state='paused';play.textContent='▶ Resume'}
+  else start(idx);
+};
+document.getElementById('stop').onclick=halt;
+els.forEach((el,i)=>el.addEventListener('click',e=>{if(!e.target.closest('a'))start(i)}));
+addEventListener('pagehide',()=>S.cancel());
+</script>
+</body>
+</html>
