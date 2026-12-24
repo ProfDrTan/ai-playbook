@@ -29,6 +29,7 @@ b,strong{color:var(--paper)}
 figure{margin:18px 0}
 figure img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid var(--line)}
 figcaption{font-size:15px;color:var(--cyan);margin-top:8px}
+article+article{border-top:1px solid var(--line);margin-top:44px;padding-top:30px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .jump a{border:1px solid var(--line);border-radius:20px;padding:8px 14px;text-decoration:none;font-size:15px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#07202F;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;align-items:center}
@@ -45,6 +46,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 <a href="index.html">← The AI Playbook</a>
 <h1 class="r">My Learning Journey</h1>
 <p class="r">Things that did not work the way the instructions said, and what finally did.</p>
+
+<article id="telegram">
+<div class="date r">25 December 2026</div>
+<h2 class="r">Making a Telegram chat fill the screen on a foldable phone</h2>
+<p class="r">On my unfolded Honor, Telegram always showed two panels: my chat list on the left, and the chat squeezed on the right. I found no button to hide the list. Making the phone’s display size larger fixed it.</p>
+<div class="box">
+<p class="r"><strong>What worked:</strong></p>
+<ol>
+<li class="r">Open the phone’s Settings, then Display and brightness.</li>
+<li class="r">Find Display size and move it one step larger. <span class="why">Why it probably works: Telegram shows two panels only when it thinks the screen is wide enough. Larger items make the screen count as narrower.</span></li>
+<li class="r">Close Telegram completely and open it again. If you still see two panels, go one step larger.</li>
+</ol>
+<p class="r"><strong>Pitfall:</strong> everything on the phone gets larger, not only Telegram. To undo it, move Display size back.</p>
+</div>
+<p class="r"><strong>What did not help:</strong> some older advice says to use “Disable tablet mode” in Telegram’s hidden debug menu. I could not find that option in my version. Leave that menu alone, because it also holds options such as Reset Chats.</p>
+<p class="r"><strong>Small charts:</strong> pictures stay small inside a chat even on the full screen. Tap one to open it, then pinch to zoom.</p>
+</article>
 
 <article id="whatsapp">
 <div class="date r">25 December 2026</div>
