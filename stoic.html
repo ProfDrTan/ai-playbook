@@ -56,6 +56,7 @@ section h2{font-size:clamp(22px,6vw,30px);margin:0;line-height:1.8;display:flex;
   <h1 class="en">Daily Stoic practice</h1>
   <div class="zh" data-py="měi rì sī duō gě liàn xí">每日斯多葛练习</div>
   <div class="box" id="today"></div>
+  <div class="box" id="principle"></div>
   <div class="box" id="practice"></div>
   <div class="big">
     <button id="readToday">▶ Read today to me</button>
@@ -75,7 +76,7 @@ section h2{font-size:clamp(22px,6vw,30px);margin:0;line-height:1.8;display:flex;
 <main class="wrap">
   <div id="warn">This browser can’t read aloud. Open the page in Chrome on your phone.</div>
   <div id="sections"></div>
-  <p class="note">Sayings are close paraphrases of the passages named on each card; the Chinese and pinyin are my own translations, written for speaking practice. Pinyin shows the tone changes you actually say (一件 yí jiàn, 不是 bú shì). Reading aloud uses your phone’s own voices, so it works offline once the page has loaded.</p>
+  <p class="note">Sayings are close paraphrases of the passages named on each card; the Chinese and pinyin are my own translations, written for speaking practice. Pinyin shows the tone changes you actually say (一件 yí jiàn, 不是 bú shì). Reading aloud uses your phone’s own voices, so it works offline once the page has loaded. The ten principles are my own rewording of <a style="color:inherit" href="https://www.newtraderu.com/2026/12/29/how-to-remain-happy-in-any-situation-using-the-10-stoic-principles-of-warren-buffett/">Steve Burns’s article on Warren Buffett</a> (New Trader U, 29 Dec 2026), not Buffett’s words.</p>
 </main>
 <div id="player"><div class="now" id="now"></div><button id="stop">■ Stop</button></div>
 <script>
@@ -83,6 +84,8 @@ const D={"S":[{"id":"morning","en":"Morning","enx":"2 minutes","zh":"早上 · �
 {
 const {S,MORE,WEEK}=D;
 const ALL=S.slice();ALL.splice(5,0,{id:"library",en:"Sayings library",zh:"语录",py:"yǔ lù",sub:"A different line comes up each day",items:MORE});
+const TEN={"id": "buffett", "en": "Ten principles", "zh": "十个原则", "py": "shí gè yuán zé", "sub": "Buffett-inspired · one comes up at the top each day", "items": [{"lab": "1 · Do what you love", "zh": "做我真正喜欢的事，进展慢也不放弃。", "py": "zuò wǒ zhēn zhèng xǐ huan de shì jìn zhǎn màn yě bú fàng qì", "en": "Do the work I truly enjoy, and stay with it when progress is slow."}, {"lab": "2 · Enough", "zh": "我已经拥有的，足够了。", "py": "wǒ yǐ jīng yōng yǒu de zú gòu le", "en": "What I already have is enough."}, {"lab": "3 · Possessions in perspective", "zh": "钱和东西有用，但它们不能决定我是谁。", "py": "qián hé dōng xi yǒu yòng dàn tā men bù néng jué dìng wǒ shì shéi", "en": "Money and things are useful, but they don’t decide who I am."}, {"lab": "4 · Trust", "zh": "就算守信让我吃亏，我也要守信。", "py": "jiù suàn shǒu xìn ràng wǒ chī kuī wǒ yě yào shǒu xìn", "en": "I keep my word, even when it costs me."}, {"lab": "5 · Inner scorecard", "zh": "用自己的记分卡：看决定好不好，不看结果和掌声。", "py": "yòng zì jǐ de jì fēn kǎ kàn jué dìng hǎo bu hǎo bú kàn jié guǒ hé zhǎng shēng", "en": "Keep my own scorecard: was the decision sound? Not the result, not the applause."}, {"lab": "6 · Good company", "zh": "多和我敬重的人在一起，他们的习惯会影响我。", "py": "duō hé wǒ jìng zhòng de rén zài yì qǐ tā men de xí guàn huì yǐng xiǎng wǒ", "en": "Spend more time with people I respect; their habits shape mine."}, {"lab": "7 · Love this life", "zh": "接受已经发生的事，爱我现在的生活。", "py": "jiē shòu yǐ jīng fā shēng de shì ài wǒ xiàn zài de shēng huó", "en": "Accept what has already happened, and love the life I have now."}, {"lab": "8 · Enjoy the effort", "zh": "快乐在过程里，不必等到成功。", "py": "kuài lè zài guò chéng lǐ bú bì děng dào chéng gōng", "en": "Joy is in the doing; it needn’t wait for success."}, {"lab": "9 · Gratitude in action", "zh": "今天感谢一个帮过我的人，再去帮另一个人。", "py": "jīn tiān gǎn xiè yí gè bāng guò wǒ de rén zài qù bāng lìng yí gè rén", "en": "Today, thank one person who helped me, then help someone else."}, {"lab": "10 · Kindness", "zh": "认真听别人说，善待他们，不求回报。", "py": "rèn zhēn tīng bié rén shuō shàn dài tā men bù qiú huí bào", "en": "Listen to people properly and treat them well, expecting nothing back."}]};
+ALL.splice(4,0,TEN);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const han=/\p{Script=Han}/u;
 const rb=(zh,py)=>{const p=py.trim().split(/\s+/);let i=0;return [...zh].map(c=>han.test(c)?`<ruby>${esc(c)}<rt>${esc(p[i++]||'')}</rt></ruby>`:esc(c)).join('')};
@@ -98,6 +101,8 @@ const t=pool[((dn*7)%pool.length+pool.length)%pool.length];
 const w=WEEK[d.getDay()];
 const ds=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 document.getElementById('today').innerHTML=`<small>${esc(ds)} · Today’s line${t.lab?' · '+esc(t.lab):''}</small><div class="zh">${rb(t.zh,t.py)}</div><div class="en">${esc(t.en)}</div>`;
+const pr=TEN.items[(dn+3)%10];
+document.getElementById('principle').innerHTML=`<small>Today’s principle · ${esc(pr.lab)}</small><div class="zh">${rb(pr.zh,pr.py)}</div><div class="en">${esc(pr.en)}</div>`;
 document.getElementById('practice').innerHTML=`<small>Today’s practice</small><div class="zh">${rb(w.m.zh,w.m.py)}</div><div class="en">${esc(w.m.en)}</div><small style="margin-top:6px">Tonight’s question</small><div class="zh">${rb(w.e.zh,w.e.py)}</div><div class="en">${esc(w.e.en)}</div>`;
 
 /* speech */
@@ -120,7 +125,7 @@ function play(list){if(!ss){document.getElementById('warn').style.display='block
 function stop(){queue=[];if(ss)ss.cancel();busy=false;P.classList.remove('show');mark(null)}
 cards.forEach((c,i)=>c._c=i);
 document.getElementById('stop').onclick=stop;
-document.getElementById('readToday').onclick=()=>play([{l:'en',x:'Today, '+ds+'.'},{l:'en',x:"Today's line."},...lines({en:t.en,zh:t.zh}),{l:'en',x:"Today's practice."},...lines(w.m),{l:'en',x:"Tonight's question."},...lines(w.e)]);
+document.getElementById('readToday').onclick=()=>play([{l:'en',x:'Today, '+ds+'.'},{l:'en',x:"Today's line."},...lines({en:t.en,zh:t.zh}),{l:'en',x:"Today's principle."},...lines({en:pr.en,zh:pr.zh}),{l:'en',x:"Today's practice."},...lines(w.m),{l:'en',x:"Tonight's question."},...lines(w.e)]);
 document.getElementById('readAll').onclick=()=>play(['morning','day','evening','trading'].flatMap(id=>{const s=S.find(x=>x.id===id);return [{l:'en',x:s.en+'.'},...s.items.flatMap(it=>lines(it,it.lab))]}));
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-c]');if(b){const it=cards[+b.dataset.c];play([{l:b.dataset.l,x:b.dataset.l==='zh'?it.zh:it.en,c:it._c}]);return}
