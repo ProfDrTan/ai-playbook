@@ -47,6 +47,71 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 <h1 class="r">My Learning Journey</h1>
 <p class="r">Things that did not work the way the instructions said, and what finally did.</p>
 
+<article id="go3">
+<div class="date r">2 January 2027</div>
+<h2 class="r">Turning an old Surface Go 3 into a light trading machine</h2>
+<p class="r">I wanted a small computer for quick trades in the car or on the train, running only thinkorswim and Claude. The idea works. Getting there took a few wrong turns.</p>
+<div class="box">
+<p class="r"><strong>Where it ended:</strong></p>
+<ul>
+<li class="r">The job list is now thinkorswim and Claude. I dropped Interactive Brokers from it, because my trading bot already runs that account.</li>
+<li class="r">It has 8 gigabytes of memory, twice what we first assumed.</li>
+<li class="r">I use it to copy the bot’s trades by hand in thinkorswim’s practice mode, paperMoney.</li>
+</ul>
+</div>
+<h3 class="r">The hiccups, and the lessons</h3>
+<ul>
+<li class="r"><strong>We planned around the wrong memory size.</strong> The first plan assumed 4 gigabytes and ruled out the full thinkorswim. Lesson: check the machine before planning. Press Ctrl, Shift and Esc, then look under Performance, Memory.</li>
+<li class="r"><strong>The automatic sign-in tool kept saying my password was invalid.</strong> I was not typing it wrongly. When I tried the password on Microsoft’s own site, it said password sign-in was not available. Lesson: if a correct password is refused, first check that the account still uses one.</li>
+<li class="r"><strong>That failed attempt left a second, blank login on the start screen.</strong> Lesson: when an experiment fails, undo it before trying the next one.</li>
+<li class="r"><strong>Claude could not set up my thinkorswim watchlist.</strong> After several tries, Schwab’s login page said AI services may not log in for a customer. Lesson: read the site’s rule first. The way round was a file: Claude made the watchlist, for me to import myself.</li>
+<li class="r"><strong>Claude was connected to a different computer.</strong> A chat linked to my Lenovo cannot reach the Go 3. Lesson: start the chat on the machine that needs the work.</li>
+</ul>
+</article>
+
+<article id="watch">
+<div class="date r">2 January 2027</div>
+<h2 class="r">Samsung watch, Honor phone, and an empty contact list</h2>
+<p class="r">My Galaxy Watch Ultra2 is paired to my Honor. The Honor has my contacts, but the watch shows none. <strong>This is not solved yet.</strong> WhatsApp still works on the watch, so I stopped before breaking that.</p>
+
+<h3 class="r">What I tried, in order</h3>
+<ol>
+<li class="r"><strong>Contacts permission.</strong> On the Honor: Settings, Apps, Manage apps, Galaxy Wearable, Permissions, Contacts. It was set to “Don’t allow”, so I changed it to Allow. Watch Manager, a second app found by searching “watch”, was already allowed. <span class="why">A real fault, but fixing it was not enough.</span></li>
+<li class="r"><strong>Restarting the watch.</strong> Still empty.</li>
+<li class="r"><strong>Leaving Galaxy Wearable open for a minute, then force stopping and reopening it.</strong> Still empty.</li>
+<li class="r"><strong>Looking for a contacts setting inside Galaxy Wearable.</strong> Under Watch settings, tapping Contacts on the app screen did nothing.</li>
+<li class="r"><strong>Restarting the Honor.</strong> Still empty.</li>
+<li class="r"><strong>Moving the watch to my Samsung phone.</strong> I used Watch settings, General, Transfer watch to new phone. It sat on four spinning dots for more than 20 minutes, then said “Couldn’t set up your watch”. Trying again gave “Couldn’t connect”.</li>
+<li class="r"><strong>Resetting the watch.</strong> I got as far as the Reset menu and stopped, because I would have had to set up WhatsApp on the watch again.</li>
+</ol>
+
+<h3 class="r">What went right</h3>
+<ul>
+<li class="r">I found and fixed a blocked permission.</li>
+<li class="r">The failed transfer did no visible harm. WhatsApp still works on the watch.</li>
+<li class="r">I stopped before wiping something that worked.</li>
+</ul>
+
+<h3 class="r">Lessons</h3>
+<ul>
+<li class="r"><strong>First ask which phone the watch is paired to.</strong> We began on the wrong phone.</li>
+<li class="r"><strong>Check permissions early.</strong> A new phone can block an app without telling you.</li>
+<li class="r"><strong>Before any reset or transfer, list what you would lose.</strong> For me it was WhatsApp. I should have asked before the transfer, not after.</li>
+<li class="r"><strong>Give a spinning screen a time limit.</strong> Twenty minutes was too long.</li>
+<li class="r"><strong>Hold the watch buttons only until it restarts.</strong> Holding both for too long showed an unfamiliar “rebooting” screen. It then started normally.</li>
+<li class="r"><strong>Mixing brands has a cost.</strong> Other owners also report contacts failing to sync from phones that are not Samsung.</li>
+</ul>
+
+<div class="box">
+<p class="r"><strong>Next to try, without a reset:</strong></p>
+<ol>
+<li class="r">Install Google’s own Contacts app on the watch from its Play Store, using the same Google account as the phone. <span class="why">Not tested yet. It only helps if my contacts are saved in Google, so check that first.</span></li>
+<li class="r">If that fails, add the ten or so people I really call directly on the watch. I do not need all 3,000 old contacts.</li>
+</ol>
+</div>
+<p><a class="r" href="https://9to5google.com/2022/06/03/google-contacts-wear-os-3/">About Google Contacts for watches</a></p>
+</article>
+
 <article id="telegram">
 <div class="date r">25 December 2026</div>
 <h2 class="r">Making a Telegram chat fill the screen on a foldable phone</h2>
